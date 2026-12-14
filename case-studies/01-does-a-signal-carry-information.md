@@ -87,6 +87,8 @@ prices, and market impact).
 
 ## Step 2: with exit rules
 
+### Method
+
 Step 1 asks whether there is information. A strategy also has to decide when to get out, so the
 same picks are traded with a **stop loss** (sell if the price falls a set distance, to limit the
 loss) and a **take profit** (sell if it rises twice that distance, to lock in the gain). The stop
@@ -97,6 +99,8 @@ Results are given in **R**: the gain or loss of a trade divided by what was risk
 the stop. Losing that whole distance is -1 R and earning twice as much is +2 R, which makes calm
 and volatile assets comparable. Markets tend to rise, so a positive R proves nothing on its own:
 each figure is followed, in brackets, by the result of the same trade in all ten assets.
+
+### Results
 
 Mean R of the signal's picks (all ten assets):
 
