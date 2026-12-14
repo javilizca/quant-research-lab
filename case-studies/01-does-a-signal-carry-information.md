@@ -3,7 +3,7 @@
 **Short answer:** one-day reversal shows up but does not pay its cost; momentum would pay, but
 the evidence for it is weak.
 
-## The question and the two signals
+## The signals
 
 Two questions need an answer before turning a signal into a strategy:
 
@@ -13,9 +13,9 @@ Two questions need an answer before turning a signal into a strategy:
 A signal can pass the first and fail the second. Optimising a backtest before answering them is an
 easy way to fool oneself.
 
-They are asked here of two well-known signals, chosen because they bet on opposite things. Both
-are applied to ten ETFs (shares, government and corporate bonds, gold, commodities and real
-estate), 2008-2024.
+This case puts both questions to two well-known signals, chosen because they bet on opposite
+things. Both are applied to ten ETFs (shares, government and corporate bonds, gold, commodities
+and real estate), 2008-2024.
 
 - **Momentum:** what has gone up keeps going up. Buy the three assets with the highest return over
   the past year, leaving out the last month.
@@ -31,9 +31,7 @@ Signals and holding periods were fixed before running, and every result is shown
 Run it: [`run_signals.py`](../run_signals.py). Yahoo revises prices, so the last decimal can differ
 between downloads.
 
-## Is there information, and does it pay?
-
-### Method
+## Method
 
 Each time the signal picks its three assets, they are bought at the next day's opening price and
 held for 1, 5, 21 or 63 trading days (a day, a week, a month, a quarter). A new pick is made only
@@ -50,7 +48,7 @@ A positive excess can be luck, so it is checked in two ways:
 - **t statistic.** The average excess divided by its uncertainty. It grows when the results are
   large, steady and many. Above about 2 is usually taken as unlikely to be luck.
 
-### Results
+## Results
 
 ![Information profile of two signals](../figures/signals.png)
 
@@ -75,7 +73,7 @@ t statistic of the same excess:
 Buying and later selling costs about **3.4 bps** (commission, the gap between buying and selling
 prices, and market impact).
 
-### Interpretation
+## Interpretation
 
 - **Reversal at one day is the clearest result and does not pay.** Random picks almost never do as
   well, but it earns 2.1 bps and costs 3.4.
@@ -84,8 +82,6 @@ prices, and market impact).
 - **The two checks do not fully agree.** The random picks ask whether another choice would have
   done as well. The t statistic also penalises a signal whose results swing a lot, which is why
   reversal reaches only 1.9.
-
-## Conclusion
 
 Neither signal is ready to become a strategy. Reversal is visible but too small to pay for itself.
 Momentum is large enough, but this data cannot separate it clearly from luck. Since neither
