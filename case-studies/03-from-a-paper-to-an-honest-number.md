@@ -28,7 +28,8 @@ Reading the code raised two suspects:
   the index years later, precisely because its price had risen so much in between.
 
 Each one is corrected separately and then both together. **Point-in-time** means that on each date
-only the companies then in the index can be bought. The model is the same in every row.
+only the companies then in the index can be bought. The model is the same in every row; what it
+adds on its own is measured in [case 2](02-machine-learning-vs-a-simple-rule.md).
 
 The test period is 2018-10 to 2024-12. The engine was rebuilt so that ties are always broken the
 same way, which is why the original setup reads 1.28 rather than 1.33.

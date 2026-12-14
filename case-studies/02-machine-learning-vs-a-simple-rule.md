@@ -1,37 +1,67 @@
-# Machine learning against a simple rule
+# When does machine learning help?
 
-**Short answer:** not here. A simple momentum rule did better than both models.
+**Short answer:** it helped to choose among 500 stocks and did not help to rank ten ETFs.
 
-## The models
+## The question
 
-The question is whether a trained model ranks assets better than a rule that can be written in one
-line, or than chance. Three ways of ranking ten ETFs are compared:
+A model can make money without adding anything. To know what it adds, it has to be compared with
+what would be obtained without it: picks at random and a simple rule. This is done in two
+examples.
 
-- **Momentum rule:** order the assets by their return over the past year, leaving out the last
-  month. Nothing is trained.
+## Example 1: choosing among 500 stocks
+
+### Method
+
+The strategy of [case 3](03-from-a-paper-to-an-honest-number.md): a technical rule proposes S&P 500
+stocks and at most 10 are held, each for up to 5 days. The rule proposes many more than 10, so
+something has to choose. Three ways of choosing are compared, with everything else equal:
+
+- **At random**, repeated 30 times.
+- **The most volatile** of the proposals, to check that a model is not just buying what moves most.
+- **The model:** gradient boosting (many small decision trees) with 90 variables, trained on data
+  before the test period.
+
+Test period 2018-10 to 2024-12, with the index members of each date and trading costs.
+
+### Results
+
+| How stocks are chosen | Sharpe | CAGR | Max drawdown |
+|---|---|---|---|
+| At random (median of 30) | 0.35 | 4.8 % | -30.5 % |
+| Most volatile | 0.46 | 9.1 % | -42.5 % |
+| **Model** | **0.54** | **12.2 %** | **-38.1 %** |
+| S&P 500 buy and hold | 0.71 | 13.0 % | -33.9 % |
+
+Only 1 of the 30 random attempts reached the Sharpe of the model.
+
+### Interpretation
+
+The model adds something: it beats chance and it beats buying the most volatile stocks. It does not
+add enough to beat the index, and it falls further than random picks do. The evidence is modest:
+one model, on a period that had already been studied.
+
+## Example 2: ranking ten ETFs
+
+### Method
+
+Ten ETFs are ranked in three ways, and the top three are bought:
+
+- **Momentum rule:** by the return over the past year, leaving out the last month. Nothing is
+  trained.
 - **Logistic regression:** the simplest model, which gives a weight to each input and adds them up.
-- **Gradient boosting:** many small decision trees, which can also pick up combinations of inputs.
+- **Gradient boosting**, as above, with shallow trees.
 
-## Method
-
-Both models receive the same inputs: the return over the past 5, 21, 63 and 252 days and the recent
-volatility, each expressed as a position among the ten assets. They predict which assets will do
-better than the middle one over the next 21 days.
-
-The models are retrained every year using only past data. Examples whose outcome overlaps the
-period to be predicted are removed, so that no future information slips in. Their settings were
-fixed before running and not tuned.
-
-Each ranking buys its top three. It is judged by the **excess** over the average of the ten, in
-basis points (100 bps = 1 %), against three assets picked at random, and then as a monthly
-portfolio with costs.
+Both models receive the return over the past 5, 21, 63 and 252 days and the recent volatility, each
+expressed as a position among the ten assets. They predict which assets will do better than the
+middle one over the next 21 days. They are retrained every year using only past data, removing
+examples whose outcome overlaps the period to be predicted. Settings were fixed before running.
 
 Run it: [`run_ml.py`](../run_ml.py). Yahoo revises prices, so portfolio figures can move by a few
 tenths between downloads.
 
-## Results
+### Results
 
-Top three against all assets, 2011-2024:
+Excess of the top three over the average of the ten, 2011-2024, in basis points (100 bps = 1 %):
 
 | Ranking | Excess per 21 days (bps) | Share of random picks as good |
 |---|---|---|
@@ -48,15 +78,20 @@ As monthly portfolios, after costs:
 | Momentum rule | 7.6 % | **0.68** | -19.4 % | -4.2 % | -11.0 % | 39 |
 | Equal weight | 4.9 % | 0.58 | -19.9 % | -5.5 % | -8.6 % | 85 |
 
-## Interpretation
+### Interpretation
 
 Neither model can be told apart from random picks, and both do worse than holding all ten in equal
-parts. With ten assets and a few noisy inputs there is very little to learn. The simple rule and
-the random picks are what make that visible: without them, a model with a positive return could
-pass as useful.
+parts.
+
+## What the two examples say
+
+With many stocks and many variables the model had something to learn; with ten assets and five
+variables it did not. This is a likely explanation, not a proven one: more than the size changes
+between the two examples. In both, the random picks are what show whether the model adds anything.
 
 ## Limits
 
-- A small universe and five price-based inputs. This says nothing about machine learning with more
-  assets or other information.
-- Three rankings were compared, so the 0.04 of the momentum rule is weak evidence too.
+- Example 1 uses paid data and cannot be run from this repository.
+- In example 1 the model was trained on the companies in the index at the time of the study, even
+  though it is tested with the members of each date.
+- Comparing several rankings makes a single good result weaker evidence.
