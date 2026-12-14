@@ -4,7 +4,7 @@
 
 This is a condensed, self-contained slice of a larger private project.
 
-## Systematic investing: from idea to live trading
+## A systematic approach to investing
 
 ### Ideas
 
