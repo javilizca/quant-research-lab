@@ -13,6 +13,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from quant_lab.trades import t_statistic
+
 
 def forward_returns(open_: pd.DataFrame, horizon: int) -> pd.DataFrame:
     """Return earned by a decision taken at the close of each date."""
@@ -38,7 +40,8 @@ def information_profile(
     rows = np.arange(len(dates))[:, None]
 
     chosen = np.argsort(-values, axis=1, kind="stable")[:, :top]
-    observed = relative[rows, chosen].mean()
+    per_date = relative[rows, chosen].mean(axis=1)
+    observed = per_date.mean()
 
     rng = np.random.default_rng(seed)
     control = np.empty(draws)
@@ -51,6 +54,7 @@ def information_profile(
         "horizon": horizon,
         "observations": len(dates),
         "excess_bps": float(observed * 1e4),
+        "t_stat": t_statistic(per_date),
         "control_low_bps": float(low * 1e4),
         "control_high_bps": float(high * 1e4),
         # share of random selections at least as good as the signal

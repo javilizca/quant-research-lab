@@ -15,10 +15,11 @@ published ones included.
 ### Signals
 
 Each idea is turned into something measurable, with its universe and horizon. The first check,
-without stops or targets, is whether the signal carries information and whether that exceeds its
-cost. Only then is the strategy designed: the parameters specific to the signal (windows,
+without stops or targets, is whether the signal carries information against a control (with its
+t statistic) and whether that exceeds its cost. Only then is the strategy designed: the parameters specific to the signal (windows,
 thresholds, filters, number of positions) and the exits (stop loss, take profit, holding period).
-The fewer the better. The result should not depend on an exact value, and the number of
+The fewer the better. With stops, each trade is also measured in R, the multiple of the amount
+risked. The result should not depend on an exact value, and the number of
 combinations tried is reported.
 
 ### Validation
@@ -112,7 +113,7 @@ can be revised, so your figures may differ slightly.
 | Free trading | Commission, volume-dependent spread and market impact | [`costs.py`](src/quant_lab/costs.py) |
 | Survivorship | An asset can be bought only while it belongs to the universe | [`data.py`](src/quant_lab/data.py) |
 | Overlapping labels | Walk-forward splits with purge and embargo | [`validation.py`](src/quant_lab/validation.py) |
-| Building on noise | Signal compared with random picks and with its cost | [`signals.py`](src/quant_lab/signals.py) |
+| Building on noise | Signal compared with random picks and with its cost | [`signals.py`](src/quant_lab/signals.py), [`trades.py`](src/quant_lab/trades.py) |
 | Luck and multiple testing | Probabilistic and deflated Sharpe, block bootstrap | [`significance.py`](src/quant_lab/significance.py) |
 | Testing what cannot be seen | Minimum detectable effect | [`power.py`](src/quant_lab/power.py) |
 

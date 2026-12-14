@@ -29,13 +29,42 @@ picks that did at least as well.
 
 A round trip costs about **3.4 bps**.
 
+The t statistic of the same excess, from the spread of the signal's own results:
+
+| Signal | 1 day | 5 days | 21 days | 63 days |
+|---|---|---|---|---|
+| Momentum | 0.8 | 1.2 | 1.0 | 0.5 |
+| Reversal | 1.9 | 0.7 | -1.0 | -1.2 |
+
 ## Reading it
 
-- **Reversal at one day is real and does not pay.** It is the clearest result here, and at 2.1 bps
-  it is smaller than the cost of trading it.
+- **Reversal at one day is the clearest result and does not pay.** Random picks almost never do as
+  well, though the t statistic is only 1.9. At 2.1 bps it is smaller than the cost of trading it.
+- **The two measures disagree.** The random control asks whether other picks would have done as
+  well. The t statistic also counts how uneven the signal's own results are.
 - **Momentum is large enough to pay, but uncertain.** At 5 and 21 days the excess is above cost.
   With eight cells tested, a 0.04 is not convincing on its own.
 - Detecting a signal and making money from it are different questions.
+
+## Second step: with a stop, measured in R
+
+The same picks held 5, 21 or 63 days, with and without a stop two weekly standard deviations below
+the entry. The stop was fixed before running and not tuned. R is the net return divided by that
+distance, so calm and volatile assets are comparable.
+
+| Signal | Days | Stop | Mean R | All assets, mean R | t of the difference | Winners |
+|---|---|---|---|---|---|---|
+| Momentum | 5 | no / yes | 0.04 / 0.04 | 0.02 / 0.02 | 2.4 / 2.3 | 56 % / 56 % |
+| Momentum | 21 | no / yes | 0.21 / 0.17 | 0.09 / 0.10 | 2.4 / 1.8 | 63 % / 59 % |
+| Momentum | 63 | no / yes | 0.58 / 0.35 | 0.35 / 0.28 | 1.7 / 0.5 | 62 % / 48 % |
+| Reversal | 5 | no / yes | 0.02 / 0.02 | 0.02 / 0.02 | 0.1 / 0.3 | 55 % / 55 % |
+| Reversal | 21 | no / yes | 0.04 / 0.05 | 0.09 / 0.10 | -1.3 / -1.2 | 56 % / 54 % |
+| Reversal | 63 | no / yes | 0.21 / 0.19 | 0.35 / 0.28 | -1.1 / -0.8 | 53 % / 42 % |
+
+- A positive mean R is not an edge: holding every asset also earns it. The difference is what counts.
+- The stop did not improve momentum, and at longer holds it removed much of its advantage.
+- Momentum looks stronger in R than in basis points, because R gives calmer assets more weight.
+  Twelve cells were tried, so a t of 2.4 is weak evidence.
 
 ## Limits
 

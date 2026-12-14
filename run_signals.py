@@ -15,10 +15,41 @@ import pandas as pd
 from run_example import load
 
 from quant_lab.signals import information_profile
+from quant_lab.trades import r_multiples, t_statistic
 
 HORIZONS = [1, 5, 21, 63]  # fixed before running; every cell is reported
 TOP = 3
 POSITION = 10_000.0  # dollars, to price the round trip
+# Stop for the second step, fixed before running: two weekly standard deviations.
+STOP_WEEKS = 2.0
+
+
+def with_stops(signals, open_, close, ready, cost):
+    """Mean R of the top assets, with and without stop, against holding all of them."""
+    distance = STOP_WEEKS * close.pct_change().rolling(20).std() * 5**0.5
+    rows = []
+    for name, score in signals.items():
+        usable = score.where(ready, axis=0).notna().all(axis=1)
+        for horizon in HORIZONS[1:]:  # one day leaves no room for a stop
+            dates = score.index[usable][: -(horizon + 1)][::horizon]
+            chosen = score.loc[dates].rank(axis=1, ascending=False, method="first") <= TOP
+            for use_stop in (False, True):
+                r = r_multiples(
+                    open_, close, distance, dates, horizon, cost=cost, use_stop=use_stop
+                )
+                top = r.where(chosen).mean(axis=1)
+                rows.append(
+                    {
+                        "signal": name.split(" (")[0],
+                        "days": horizon,
+                        "stop": "yes" if use_stop else "no",
+                        "mean R": top.mean(),
+                        "all assets R": r.mean(axis=1).mean(),
+                        "t of difference": t_statistic((top - r.mean(axis=1)).to_numpy()),
+                        "winners": (r.where(chosen).stack() > 0).mean(),
+                    }
+                )
+    return pd.DataFrame(rows)
 
 
 def main() -> None:
@@ -54,6 +85,9 @@ def main() -> None:
     path.parent.mkdir(exist_ok=True)
     figure.savefig(path, dpi=130)
     print(f"\nRound-trip cost: {round_trip:.1f} bps")
+
+    table = with_stops(signals, open_, close, ready, round_trip / 1e4)
+    print(f"\nResults in R, net of costs\n{table.round(2).to_string(index=False)}")
 
 
 if __name__ == "__main__":
