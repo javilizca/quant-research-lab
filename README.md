@@ -91,32 +91,16 @@ pytest
 The runnable cases use ten ETFs ([`config/example.yaml`](config/example.yaml)). Data is downloaded
 from Yahoo Finance, which can revise it, so figures may differ slightly.
 
-## The safeguards
+Tests check, among other things, that decisions never use future data. The engine is a rewrite of a
+private one: on the same trades it matches it to machine precision without costs, and within
+0.02 % with costs.
 
-| Risk | What the code does | Where |
-|---|---|---|
-| Look-ahead | Decide at the close, execute at the next open; a test alters the future and checks past decisions | [`engine.py`](src/quant_lab/engine.py), [`test_no_lookahead.py`](tests/test_no_lookahead.py) |
-| Free trading | Commission, volume-dependent spread and market impact | [`costs.py`](src/quant_lab/costs.py) |
-| Survivorship | An asset can be bought only while it belongs to the universe | [`data.py`](src/quant_lab/data.py) |
-| Overlapping labels | Walk-forward splits with purge and embargo | [`validation.py`](src/quant_lab/validation.py) |
-| Building on noise | Signal compared with random picks and with its cost | [`signals.py`](src/quant_lab/signals.py), [`trades.py`](src/quant_lab/trades.py) |
-| Luck and multiple testing | Probabilistic and deflated Sharpe, block bootstrap | [`significance.py`](src/quant_lab/significance.py) |
-| Testing what cannot be seen | Minimum detectable effect | [`power.py`](src/quant_lab/power.py) |
-
-## Checked against the private engine
-
-The engine here is a rewrite. Given the same trades on the ten ETFs (holding periods of 5, 21 and
-63 days), it matches the private engine to machine precision without costs. With costs the final
-value differs by less than 0.02 %, because the two charge the entry cost in slightly different ways.
-
-## The private project
+## The private project and limits
 
 The full project adds S&P 500 point-in-time membership, fundamental and price data from paid
-providers, ranking models, and a deployment on Google Cloud that ran with a paper account. Code, data and the
-strategies still under evaluation stay private.
+providers, ranking models, and a deployment on Google Cloud that ran with a paper account. Code,
+data and the strategies still under evaluation stay private.
 
-## Limits
-
-- Long only, daily bars, no taxes, no borrowing costs.
-- The universe of the runnable cases is ten ETFs chosen today, which is itself a mild form of hindsight.
-- Written with the help of AI assistants.
+The code here is long only, with daily bars, no taxes and no borrowing costs. The universe of the
+runnable cases is ten ETFs chosen today, which is itself a mild form of hindsight. Written with the
+help of AI assistants.
