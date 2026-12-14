@@ -91,10 +91,6 @@ pytest
 The runnable cases use ten ETFs ([`config/example.yaml`](config/example.yaml)). Data is downloaded
 from Yahoo Finance, which can revise it, so figures may differ slightly.
 
-Tests check, among other things, that decisions never use future data. The engine is a rewrite of a
-private one: on the same trades it matches it to machine precision without costs, and within
-0.02 % with costs.
-
 ## The private project and limits
 
 The full project adds S&P 500 point-in-time membership, fundamental and price data from paid
