@@ -60,7 +60,8 @@ Cases that do not run here rest on data and code that stay in the private projec
 
 ## What has not been proven, and why
 
-No strategy here has a demonstrated edge. A few candidates are worth testing with paper trading. Some of the reasons are about data:
+No strategy here has a demonstrated edge yet, although a few candidates are worth testing with
+paper trading. Part of the reason lies in the data:
 
 - **Power.** With 30 stocks and 8 years, nothing below about 2.5 percentage points a year can be
   seen ([case 4](case-studies/04-what-the-data-can-detect.md)). Many published edges are smaller.
@@ -69,11 +70,11 @@ No strategy here has a demonstrated edge. A few candidates are worth testing wit
 - **Universe.** There was no reliable point-in-time membership for smaller-company indices, where
   inefficiencies may be larger. That is a hypothesis, not something shown here.
 
-Others are not: trading costs, a lot of competition for the same ideas, and acceptance rules that
-were too strict in the early months. Better data would not guarantee an edge.
+The rest has to do with trading costs and heavy competition for the same ideas. Better data would
+not guarantee an edge.
 
-Next steps: delisting-free data, broader universes, and forward testing of the
-candidates, which is the only confirmation that history cannot give.
+Next steps: data that includes delisted companies, larger universes and paper trading the
+candidates, since only new data can confirm them.
 
 ## Run the example
 
