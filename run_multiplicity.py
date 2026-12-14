@@ -6,7 +6,7 @@
 from __future__ import annotations
 
 import numpy as np
-from run_example import load
+from run_example import load, table
 
 from quant_lab import data, significance, strategy
 from quant_lab.engine import run_backtest
@@ -20,8 +20,8 @@ def main() -> None:
     month_ends = strategy.month_ends(close.index)
     first = month_ends[universe.loc[month_ends].all(axis=1)][0]
 
-    def returns_of(weights):
-        result = run_backtest(
+    def backtest(weights):
+        return run_backtest(
             open_.loc[first:],
             close.loc[first:],
             weights.loc[first:],
@@ -29,9 +29,12 @@ def main() -> None:
             dollar_volume=dollar_volume.loc[first:],
             membership=universe.loc[first:],
         )
+
+    def returns_of(result):
         return result.equity.pct_change().dropna()
 
-    runs = {n: returns_of(strategy.trend_weights(close, universe, n)) for n in LOOKBACKS}
+    results = {n: backtest(strategy.trend_weights(close, universe, n)) for n in LOOKBACKS}
+    runs = {n: returns_of(r) for n, r in results.items()}
     sharpes = {n: significance.sharpe(r.to_numpy()) for n, r in runs.items()}
     for n, value in sharpes.items():
         print(f"  lookback {n:3d} days: Sharpe {value:.2f}")
@@ -39,7 +42,8 @@ def main() -> None:
     best = max(sharpes, key=sharpes.get)
     dispersion = float(np.std(list(sharpes.values()), ddof=1))
     low, high = significance.bootstrap_sharpe_interval(runs[best])
-    passive = returns_of(strategy.equal_weights(close, universe))
+    equal = backtest(strategy.equal_weights(close, universe))
+    passive = returns_of(equal)
     print(f"\nBest of {len(LOOKBACKS)}: {best} days, Sharpe {sharpes[best]:.2f}")
     print(f"  90 % bootstrap interval          {low:.2f} to {high:.2f}")
     print(f"  probabilistic Sharpe (vs 0)      {significance.probabilistic_sharpe(runs[best]):.2f}")
@@ -51,6 +55,8 @@ def main() -> None:
         "  vs equal weight: probability the excess return is positive "
         f"{significance.probabilistic_sharpe(runs[best] - passive):.2f}"
     )
+    print(f"\nPortfolio metrics after costs, {first:%Y-%m-%d} to {close.index[-1]:%Y-%m-%d}")
+    print(f"{table({f'Best ({best} days)': results[best], 'Equal weight': equal}).to_string()}")
 
 
 if __name__ == "__main__":

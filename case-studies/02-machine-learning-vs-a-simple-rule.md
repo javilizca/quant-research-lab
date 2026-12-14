@@ -26,12 +26,12 @@ Top three against all assets, 2011-2024:
 
 Monthly portfolios after costs:
 
-| Portfolio | CAGR | Sharpe | Max drawdown | Worst day |
-|---|---|---|---|---|
-| Logistic regression | 4.9 % | 0.42 | -29.5 % | -9.8 % |
-| Gradient boosting | 5.1 % | 0.45 | -28.3 % | -9.8 % |
-| Momentum rule | 7.6 % | **0.68** | -19.4 % | -4.2 % |
-| Equal weight | 4.9 % | 0.58 | -19.9 % | -5.5 % |
+| Portfolio | CAGR | Sharpe | Max drawdown | Worst day | Worst month | Orders/year |
+|---|---|---|---|---|---|---|
+| Logistic regression | 4.9 % | 0.42 | -29.5 % | -9.8 % | -11.1 % | 47 |
+| Gradient boosting | 5.1 % | 0.45 | -28.3 % | -9.8 % | -10.8 % | 49 |
+| Momentum rule | 7.6 % | **0.68** | -19.4 % | -4.2 % | -11.0 % | 39 |
+| Equal weight | 4.9 % | 0.58 | -19.9 % | -5.5 % | -8.6 % | 85 |
 
 ## Lessons
 

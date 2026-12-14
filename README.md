@@ -92,11 +92,11 @@ filter and compares it with two simple alternatives. Parameters are in
 
 2008-04 to 2024-12, after costs, cash earning nothing, Sharpe with a zero risk-free rate:
 
-| | CAGR | Sharpe | Max drawdown | Worst month | Orders/year |
-|---|---|---|---|---|---|
-| Trend filter | 3.2 % | 0.53 | -15.2 % | -6.2 % | 63 |
-| Equal weight | 4.8 % | 0.48 | -34.5 % | -15.2 % | 88 |
-| 60/40 (SPY/IEF) | 8.1 % | 0.75 | -31.8 % | -10.3 % | 23 |
+| | CAGR | Sharpe | Max drawdown | Worst day | Worst month | Orders/year |
+|---|---|---|---|---|---|---|
+| Trend filter | 3.2 % | 0.53 | -15.2 % | -4.1 % | -6.2 % | 63 |
+| Equal weight | 4.8 % | 0.48 | -34.5 % | -5.5 % | -15.2 % | 88 |
+| 60/40 (SPY/IEF) | 8.1 % | 0.75 | -31.8 % | -5.5 % | -10.3 % | 23 |
 
 ![Equity and drawdown of the example](figures/example.png)
 

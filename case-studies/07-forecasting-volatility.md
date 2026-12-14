@@ -20,10 +20,10 @@ Run it: [`run_volatility.py`](../run_volatility.py).
 | Last month's volatility | 0.452 | 0.107 | 0.79 |
 | HAR | **0.383** | **0.086** | **0.81** |
 
-| Portfolio sized with | CAGR | Sharpe | Max drawdown | Worst month |
-|---|---|---|---|---|
-| Last month's volatility | 3.5 % | **0.63** | **-13.1 %** | **-4.8 %** |
-| HAR | 3.4 % | 0.60 | -14.4 % | -5.4 % |
+| Portfolio sized with | CAGR | Sharpe | Max drawdown | Worst day | Worst month | Orders/year |
+|---|---|---|---|---|---|---|
+| Last month's volatility | 3.5 % | **0.63** | **-13.1 %** | **-2.9 %** | **-4.8 %** | 99 |
+| HAR | 3.4 % | 0.60 | -14.4 % | -3.5 % | -5.4 % | 95 |
 
 ## Lessons
 

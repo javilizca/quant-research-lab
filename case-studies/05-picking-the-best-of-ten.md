@@ -18,6 +18,15 @@ Sharpe ratios across lookbacks of 21 to 378 days range from 0.54 to 0.79. The be
 | Deflated Sharpe ratio (10 trials, against zero) | 1.00 | survives the multiplicity |
 | Probabilistic Sharpe of the return in excess of equal weight | **0.13** | no evidence it adds anything |
 
+As portfolios, after costs, 2008-10 to 2024-12:
+
+| Portfolio | CAGR | Sharpe | Max drawdown | Worst day | Worst month | Orders/year |
+|---|---|---|---|---|---|---|
+| Best lookback (63 days) | 4.7 % | 0.79 | -8.5 % | -2.1 % | -4.3 % | 66 |
+| Equal weight | 6.7 % | 0.67 | -19.9 % | -5.5 % | -8.6 % | 87 |
+
+The best one has the higher Sharpe and the smaller drawdown, and still earns less.
+
 ## Lessons
 
 For a long-only strategy, beating zero is close to automatic: simply holding the assets does that.
