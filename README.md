@@ -22,6 +22,13 @@ The fewer the better. With stops, each trade is also measured in R, the multiple
 risked. The result should not depend on an exact value, and the number of
 combinations tried is reported.
 
+### Models
+Machine learning is used to rank assets, to filter the trades proposed by a simple rule and to
+identify market regimes, and also for return and volatility regression, principal component
+analysis and clustering. Reinforcement learning is used to learn when to enter and exit, and
+language models to turn news into signals. Every model is compared with a simple rule on unseen
+data and is only kept if it does better.
+
 ### Validation
 
 No information from the future, realistic costs, a random control and a reserved period. Each
@@ -97,10 +104,9 @@ This is a demonstration: a small, self-contained part of a larger private resear
 project works across several markets, including S&P 500 stocks, ETFs, foreign exchange and crypto,
 and has tested a wide range of strategies on them.
 
-The work also draws on machine learning, reinforcement learning, market regime detection and
-language models applied to news, together with point-in-time index membership, price and
-fundamental data, and an automated daily pipeline on Google Cloud. Its code, data and the
-strategies still under evaluation remain private.
+It also includes point-in-time index membership, price and fundamental data, and an automated
+daily pipeline on Google Cloud. Its code, data and the strategies still under evaluation remain
+private.
 
 The examples here are deliberately simple: long only and on daily data, with trading costs
 included. Written with the help of AI assistants.
