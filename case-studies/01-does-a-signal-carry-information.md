@@ -1,5 +1,8 @@
 # Does a signal carry information, and does it pay?
 
+**Short answer:** one-day reversal shows up but does not pay its cost; momentum would pay, but
+the evidence for it is weak.
+
 ![Information profile of two signals](../figures/signals.png)
 
 ## The question
@@ -17,7 +20,7 @@ overlap. Signals and horizons were fixed before running; all eight cells are sho
 Run it: [`run_signals.py`](../run_signals.py). Yahoo revises prices, so the last decimal can differ
 between downloads.
 
-## Result
+## Step 1: is there information?
 
 Excess over all assets, in basis points per holding period. In brackets, the share of random
 picks that did at least as well.
@@ -36,7 +39,7 @@ The t statistic of the same excess, from the spread of the signal's own results:
 | Momentum | 0.8 | 1.2 | 1.0 | 0.5 |
 | Reversal | 1.9 | 0.7 | -1.0 | -1.2 |
 
-## Reading it
+Reading the two tables:
 
 - **Reversal at one day is the clearest result and does not pay.** Random picks almost never do as
   well, though the t statistic is only 1.9. At 2.1 bps it is smaller than the cost of trading it.
@@ -46,7 +49,7 @@ The t statistic of the same excess, from the spread of the signal's own results:
   With eight cells tested, a 0.04 is not convincing on its own.
 - Detecting a signal and making money from it are different questions.
 
-## Second step: with a stop, measured in R
+## Step 2: with a stop, measured in R
 
 The same picks held 5, 21 or 63 days, with and without a stop two weekly standard deviations below
 the entry. The stop was fixed before running and not tuned. R is the net return divided by that

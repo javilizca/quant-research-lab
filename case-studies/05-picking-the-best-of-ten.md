@@ -1,5 +1,8 @@
 # Picking the best of ten lookbacks
 
+**Short answer:** a Sharpe that looks certain against zero, with no evidence of beating the passive
+alternative.
+
 ## The question
 
 The [trend filter example](../run_example.py) uses a 252-day lookback, fixed in advance. What if several had been tried and only

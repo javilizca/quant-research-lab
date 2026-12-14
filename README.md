@@ -62,6 +62,7 @@ stop conditions are written down before starting.
 | Validation | [5. What if only the best is shown?](case-studies/05-picking-the-best-of-ten.md) | A deflated Sharpe against zero misleads | Yes |
 | Strategies | [6. Do technical rules work in FX?](case-studies/06-technical-rules-in-fx.md) | None of five passed | No |
 | Risk | [7. Does a better volatility forecast help?](case-studies/07-forecasting-volatility.md) | Not in this portfolio | Yes |
+| Portfolio | [8. Do weak signals add up?](case-studies/08-combining-weak-signals.md) | Not beyond the best one alone | Yes |
 
 Cases that do not run here rest on data and code that stay in the private project.
 
@@ -91,6 +92,7 @@ python run_signals.py       # case 1
 python run_ml.py            # case 2
 python run_multiplicity.py  # case 5
 python run_volatility.py    # case 7
+python run_portfolio.py     # case 8
 python run_example.py       # the whole chain on a simple trend filter
 pytest
 ```

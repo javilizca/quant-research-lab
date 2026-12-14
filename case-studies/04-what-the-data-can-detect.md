@@ -1,5 +1,7 @@
 # What can this data detect at all?
 
+**Short answer:** with 30 stocks and 8 years, nothing below about 2.5 percentage points a year.
+
 ![Minimum detectable effect](../figures/power.png)
 
 ## The question

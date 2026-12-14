@@ -1,5 +1,7 @@
 # Five technical strategies in FX, all rejected
 
+**Short answer:** no. None of the five strategies passed the criteria written beforehand.
+
 ## The question
 
 Do classic technical rules pay for their costs in intraday currency trading?

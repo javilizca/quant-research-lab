@@ -1,5 +1,7 @@
 # Volatility is predictable. A better forecast is not always a better portfolio
 
+**Short answer:** it forecasts better, but the portfolio was not better.
+
 ## The question
 
 Returns are very hard to forecast; volatility is persistent. Can a standard model beat "use last
@@ -27,10 +29,9 @@ Run it: [`run_volatility.py`](../run_volatility.py).
 
 ## Lessons
 
-HAR is clearly the better **forecast** and still did not build a better **portfolio** here. Early
-tests on S&P 500 stocks in the private project found the same. A later test there, where the
-forecast set the width of exit barriers, did favour HAR, so the answer depends on what the
-forecast is used for. A forecasting metric is not the goal.
+HAR is clearly the better **forecast** and still did not build a better **portfolio** here. What a forecast
+is used for decides whether it helps: in the private project, HAR did help when setting the width
+of exit barriers. A forecasting metric is not the goal.
 
 ## Limits
 

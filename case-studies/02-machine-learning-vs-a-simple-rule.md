@@ -1,5 +1,7 @@
 # Machine learning against a simple rule
 
+**Short answer:** not here. The simple momentum rule did better than both models.
+
 ## The question
 
 Do trained models rank assets better than "buy last year's winners", or than chance?

@@ -1,17 +1,26 @@
 # From a published method to an honest number: Sharpe 1.28 became 0.54
 
+**Short answer:** most of it. A Sharpe of 1.28 became 0.54, below buying the index.
+
 ![Sharpe ratio step by step](../figures/sharpe.png)
 
 ## Starting point
 
-This implements the method in Jeong and Gu, "Pro Trader RL", *Expert Systems with Applications*
-254 (2024): technical buy signals on stocks, filtered by a trained model, with fixed exit rules.
-This version used a gradient-boosted classifier on S&P 500 stocks and first reported an
-out-of-sample Sharpe of 1.33.
+The idea comes from Jeong and Gu, "Pro Trader RL", *Expert Systems with Applications* 254 (2024):
+technical buy signals on stocks, with reinforcement learning deciding what to buy and sell. The
+version measured here is simpler and does not use reinforcement learning:
 
-Reading the code raised two suspects: commissions were set to zero, and the universe was the
-list of **today's** index members, applied to the past. Many of those companies joined the
-index precisely because they went on to do well.
+1. A technical rule (dual momentum) proposes which S&P 500 stocks to buy.
+2. A gradient-boosted classifier, trained on 2005-2018, ranks those proposals.
+3. At most 10 positions are held.
+4. A position is closed at +5 %, at -2.5 % or after 5 days.
+
+It first reported an out-of-sample Sharpe of 1.33.
+
+Reading the code raised two suspects. Commissions were set to zero. And the stocks to choose from
+were the members of the index **on the day of the study**, used for every past year. So in 2019 the
+backtest could buy a company that only joined the index years later, precisely because its price
+had risen so much in between. Nobody could have known that in 2019.
 
 ## Measurements
 
