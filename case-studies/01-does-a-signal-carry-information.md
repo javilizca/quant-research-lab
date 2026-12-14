@@ -33,7 +33,7 @@ between downloads.
 
 ## Step 1: is there information?
 
-### What is measured
+### Method
 
 Each time the signal picks its three assets, they are bought at the next day's opening price and
 held for 1, 5, 21 or 63 trading days (a day, a week, a month, a quarter). A new pick is made only
@@ -75,7 +75,7 @@ t statistic of the same excess:
 Buying and later selling costs about **3.4 bps** (commission, the gap between buying and selling
 prices, and market impact).
 
-### What it says
+### Interpretation
 
 - **Reversal at one day is the clearest result and does not pay.** Random picks almost never do as
   well, but it earns 2.1 bps and costs 3.4.
@@ -85,76 +85,47 @@ prices, and market impact).
   done as well. The t statistic also penalises a signal whose results swing a lot, which is why
   reversal reaches only 1.9.
 
-## Step 2: with exits, measured in R
+## Step 2: with exit rules
 
-Step 1 only asks whether there is information. A real strategy also has to decide when to get out,
-so this step adds the two usual exit rules:
+Step 1 asks whether there is information. A strategy also has to decide when to get out, so the
+same picks are traded with a **stop loss** (sell if the price falls a set distance, to limit the
+loss) and a **take profit** (sell if it rises twice that distance, to lock in the gain). The stop
+distance is two typical weekly moves of each asset, so it is wider for volatile ones. Both were
+fixed before running and are checked at each close.
 
-- **Stop loss:** sell if the price falls a set distance below the purchase price, to limit the
-  loss.
-- **Take profit:** sell if it rises a set distance above, to lock in the gain.
+Results are given in **R**: the gain or loss of a trade divided by what was risked, the distance to
+the stop. Losing that whole distance is -1 R and earning twice as much is +2 R, which makes calm
+and volatile assets comparable. Markets tend to rise, so a positive R proves nothing on its own:
+each figure is followed, in brackets, by the result of the same trade in all ten assets.
 
-### What is measured
+Mean R of the signal's picks (all ten assets):
 
-- The stop sits two typical weekly moves below the purchase price (from the last 20 days), so it
-  is wider for volatile assets. The take profit sits at twice that distance above. Both are
-  checked at each close and executed at the next opening. The two distances were fixed before
-  running and not tuned.
-- **R** is the result of a trade divided by what was risked, the distance to the stop. Losing the
-  full stop is about -1 R; earning twice the amount risked is +2 R. It makes calm and volatile
-  assets comparable.
-- **Mean R of the signal's 3 picks** is the average result of the trades the signal chose.
-- **Mean R of all 10** is the same trade done in every asset. Markets tend to rise, so a positive R
-  alone proves nothing: **what counts is beating this reference**. The t statistic measures that
-  difference.
-- **Winners** is the share of the signal's trades that made money.
+| Signal | Days held | No exits | Stop loss | Stop loss and take profit |
+|---|---|---|---|---|
+| Momentum | 5 | 0.04 (0.02) | 0.04 (0.02) | 0.04 (0.02) |
+| Momentum | 21 | 0.21 (0.09) | 0.17 (0.10) | 0.18 (0.10) |
+| Momentum | 63 | 0.58 (0.35) | 0.35 (0.28) | 0.26 (0.20) |
+| Reversal | 5 | 0.02 (0.02) | 0.02 (0.02) | 0.02 (0.02) |
+| Reversal | 21 | 0.04 (0.09) | 0.05 (0.10) | 0.04 (0.10) |
+| Reversal | 63 | 0.21 (0.35) | 0.19 (0.28) | 0.09 (0.20) |
 
-One day is left out, since it gives the exits no time to act.
+t statistic of the difference between the two:
 
-### Results
+| Signal | Days held | No exits | Stop loss | Stop loss and take profit |
+|---|---|---|---|---|
+| Momentum | 5 | 2.4 | 2.3 | 2.3 |
+| Momentum | 21 | 2.4 | 1.8 | 2.0 |
+| Momentum | 63 | 1.7 | 0.5 | 0.6 |
+| Reversal | 5 | 0.1 | 0.3 | 0.3 |
+| Reversal | 21 | -1.3 | -1.2 | -1.5 |
+| Reversal | 63 | -1.1 | -0.8 | -1.1 |
 
-No exits (held until the end of the period):
+### Interpretation
 
-| Signal | Days held | Mean R of the signal's 3 picks | Mean R of all 10 (reference) | t of the difference | Winners |
-|---|---|---|---|---|---|
-| Momentum | 5 | 0.04 | 0.02 | 2.4 | 56 % |
-| Momentum | 21 | 0.21 | 0.09 | 2.4 | 63 % |
-| Momentum | 63 | 0.58 | 0.35 | 1.7 | 62 % |
-| Reversal | 5 | 0.02 | 0.02 | 0.1 | 55 % |
-| Reversal | 21 | 0.04 | 0.09 | -1.3 | 56 % |
-| Reversal | 63 | 0.21 | 0.35 | -1.1 | 53 % |
-
-With stop loss:
-
-| Signal | Days held | Mean R of the signal's 3 picks | Mean R of all 10 (reference) | t of the difference | Winners |
-|---|---|---|---|---|---|
-| Momentum | 5 | 0.04 | 0.02 | 2.3 | 56 % |
-| Momentum | 21 | 0.17 | 0.10 | 1.8 | 59 % |
-| Momentum | 63 | 0.35 | 0.28 | 0.5 | 48 % |
-| Reversal | 5 | 0.02 | 0.02 | 0.3 | 55 % |
-| Reversal | 21 | 0.05 | 0.10 | -1.2 | 54 % |
-| Reversal | 63 | 0.19 | 0.28 | -0.8 | 42 % |
-
-With stop loss and take profit:
-
-| Signal | Days held | Mean R of the signal's 3 picks | Mean R of all 10 (reference) | t of the difference | Winners |
-|---|---|---|---|---|---|
-| Momentum | 5 | 0.04 | 0.02 | 2.3 | 56 % |
-| Momentum | 21 | 0.18 | 0.10 | 2.0 | 60 % |
-| Momentum | 63 | 0.26 | 0.20 | 0.6 | 50 % |
-| Reversal | 5 | 0.02 | 0.02 | 0.3 | 55 % |
-| Reversal | 21 | 0.04 | 0.10 | -1.5 | 54 % |
-| Reversal | 63 | 0.09 | 0.20 | -1.1 | 42 % |
-
-### What it says
-
-- **Neither exit helped.** For momentum held 63 days, the mean R of its picks falls from 0.58 to
-  0.35 with the stop and to 0.26 with both.
-- **The reference falls too.** Cutting trades early also lowers the result of holding all ten,
-  from 0.35 to 0.20 at 63 days. These assets mostly rose, and leaving early meant missing part of
-  that.
-- **Momentum looks stronger in R than in bps,** because R gives more weight to calm assets. Still,
-  many cases were tested, so a t of 2.4 is weak evidence.
+Neither exit helped. At 63 days, momentum falls from 0.58 R to 0.35 with the stop and to 0.26
+with both. Holding all ten also does worse with exits: these assets mostly rose, and leaving early
+meant missing part of that. Momentum looks stronger here than in step 1, because R gives more
+weight to calm assets, but many cases were tried and a t of 2.4 is weak evidence.
 
 ## Conclusion
 
