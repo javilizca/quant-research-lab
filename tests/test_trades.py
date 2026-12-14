@@ -28,5 +28,13 @@ def test_stop_is_executed_at_the_open_after_the_close_that_triggers_it():
     assert run(open_, close, use_stop=False) == pytest.approx(0.30 / 0.10)
 
 
+def test_take_profit_is_executed_at_the_next_open():
+    open_ = prices([100, 100, 125, 130, 80, 80])
+    close = prices([100, 122, 125, 130, 80, 80])
+    distance = pd.DataFrame({"A": [0.10] * 6}, index=INDEX)
+    r = r_multiples(open_, close, distance, INDEX[:1], 3, target_r=2.0).iloc[0, 0]
+    assert r == pytest.approx(0.25 / 0.10)  # sold at 125, before the fall
+
+
 def test_t_statistic():
     assert t_statistic(np.array([1.0, 2.0, 3.0])) == pytest.approx(2.0 / (1.0 / np.sqrt(3)))

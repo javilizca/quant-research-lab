@@ -3,10 +3,9 @@
 **Short answer:** one-day reversal shows up but does not pay its cost; momentum would pay, but
 the evidence for it is weak.
 
-## The question
+## The question and the two signals
 
-A *signal* is a rule that says which assets should do better than the rest. Before turning it into
-a strategy, two separate questions need an answer:
+Two questions need an answer before turning a signal into a strategy:
 
 1. **Is there information?** Do the assets it picks really behave differently?
 2. **Does it pay?** Is that difference larger than what it costs to trade?
@@ -14,10 +13,9 @@ a strategy, two separate questions need an answer:
 A signal can pass the first and fail the second. Optimising a backtest before answering them is an
 easy way to fool oneself.
 
-## The two signals
-
-Both are well known and were chosen because they bet on opposite things. They are applied to ten
-ETFs (shares, government and corporate bonds, gold, commodities and real estate), 2008-2024.
+They are asked here of two well-known signals, chosen because they bet on opposite things. Both
+are applied to ten ETFs (shares, government and corporate bonds, gold, commodities and real
+estate), 2008-2024.
 
 - **Momentum:** what has gone up keeps going up. Buy the three assets with the highest return over
   the past year, leaving out the last month.
@@ -87,32 +85,37 @@ prices, and market impact).
   done as well. The t statistic also penalises a signal whose results swing a lot, which is why
   reversal reaches only 1.9.
 
-## Step 2: with a stop, measured in R
+## Step 2: with exits, measured in R
 
 Step 1 only asks whether there is information. A real strategy also has to decide when to get out,
-so the next step adds a **stop loss**: a price below the purchase price at which the position is
-sold to limit the loss.
+so this step adds the two usual exit rules:
+
+- **Stop loss:** sell if the price falls a set distance below the purchase price, to limit the
+  loss.
+- **Take profit:** sell if it rises a set distance above, to lock in the gain.
 
 ### What is measured
 
 - The stop sits two typical weekly moves below the purchase price (from the last 20 days), so it
-  is wider for volatile assets. It is checked at each close and sold at the next opening. This
-  distance was fixed before running and not tuned.
+  is wider for volatile assets. The take profit sits at twice that distance above. Both are
+  checked at each close and executed at the next opening. The two distances were fixed before
+  running and not tuned.
 - **R** is the result of a trade divided by what was risked, the distance to the stop. Losing the
   full stop is about -1 R; earning twice the amount risked is +2 R. It makes calm and volatile
   assets comparable.
-- The same trade is done with all ten assets, as a reference. Markets tend to rise, so a positive R
-  alone proves nothing: **what counts is beating that reference**. The t statistic measures that
+- **Mean R of the signal's 3 picks** is the average result of the trades the signal chose.
+- **Mean R of all 10** is the same trade done in every asset. Markets tend to rise, so a positive R
+  alone proves nothing: **what counts is beating this reference**. The t statistic measures that
   difference.
-- **Winners** is the share of trades that made money.
+- **Winners** is the share of the signal's trades that made money.
 
-One day is left out, since it gives a stop no time to act.
+One day is left out, since it gives the exits no time to act.
 
 ### Results
 
-Without stop:
+No exits (held until the end of the period):
 
-| Signal | Days held | Three picked, mean R | All ten, mean R | t of the difference | Winners |
+| Signal | Days held | Mean R of the signal's 3 picks | Mean R of all 10 (reference) | t of the difference | Winners |
 |---|---|---|---|---|---|
 | Momentum | 5 | 0.04 | 0.02 | 2.4 | 56 % |
 | Momentum | 21 | 0.21 | 0.09 | 2.4 | 63 % |
@@ -121,9 +124,9 @@ Without stop:
 | Reversal | 21 | 0.04 | 0.09 | -1.3 | 56 % |
 | Reversal | 63 | 0.21 | 0.35 | -1.1 | 53 % |
 
-With stop:
+With stop loss:
 
-| Signal | Days held | Three picked, mean R | All ten, mean R | t of the difference | Winners |
+| Signal | Days held | Mean R of the signal's 3 picks | Mean R of all 10 (reference) | t of the difference | Winners |
 |---|---|---|---|---|---|
 | Momentum | 5 | 0.04 | 0.02 | 2.3 | 56 % |
 | Momentum | 21 | 0.17 | 0.10 | 1.8 | 59 % |
@@ -132,12 +135,26 @@ With stop:
 | Reversal | 21 | 0.05 | 0.10 | -1.2 | 54 % |
 | Reversal | 63 | 0.19 | 0.28 | -0.8 | 42 % |
 
+With stop loss and take profit:
+
+| Signal | Days held | Mean R of the signal's 3 picks | Mean R of all 10 (reference) | t of the difference | Winners |
+|---|---|---|---|---|---|
+| Momentum | 5 | 0.04 | 0.02 | 2.3 | 56 % |
+| Momentum | 21 | 0.18 | 0.10 | 2.0 | 60 % |
+| Momentum | 63 | 0.26 | 0.20 | 0.6 | 50 % |
+| Reversal | 5 | 0.02 | 0.02 | 0.3 | 55 % |
+| Reversal | 21 | 0.04 | 0.10 | -1.5 | 54 % |
+| Reversal | 63 | 0.09 | 0.20 | -1.1 | 42 % |
+
 ### What it says
 
-- **The stop did not help.** For momentum it removed much of its advantage at longer holds: at 63
-  days the mean R falls from 0.58 to 0.35, so it sells positions that on average did better if kept.
+- **Neither exit helped.** For momentum held 63 days, the mean R of its picks falls from 0.58 to
+  0.35 with the stop and to 0.26 with both.
+- **The reference falls too.** Cutting trades early also lowers the result of holding all ten,
+  from 0.35 to 0.20 at 63 days. These assets mostly rose, and leaving early meant missing part of
+  that.
 - **Momentum looks stronger in R than in bps,** because R gives more weight to calm assets. Still,
-  twelve cases were tested, so a t of 2.4 is weak evidence.
+  many cases were tested, so a t of 2.4 is weak evidence.
 
 ## Conclusion
 
