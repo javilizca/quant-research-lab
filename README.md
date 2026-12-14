@@ -91,12 +91,17 @@ pytest
 The runnable cases use ten ETFs ([`config/example.yaml`](config/example.yaml)). Data is downloaded
 from Yahoo Finance, which can revise it, so figures may differ slightly.
 
-## The private project and limits
+## About this repository
 
-The full project adds S&P 500 point-in-time membership, fundamental and price data from paid
-providers, ranking models, and a deployment on Google Cloud that ran with a paper account. Code,
-data and the strategies still under evaluation stay private.
+This is a demonstration: a small, self-contained part of a larger private research project. That
+project works across several markets, including S&P 500 stocks, ETFs, foreign exchange and crypto,
+and has tested a wide range of strategies on them.
 
-The code here is long only, with daily bars, no taxes and no borrowing costs. The universe of the
-runnable cases is ten ETFs chosen today, which is itself a mild form of hindsight. Written with the
-help of AI assistants.
+It covers machine learning (gradient boosting and ranking models, meta-labeling, probability
+calibration), reinforcement learning (PPO agents for entries and exits) and more advanced analysis,
+such as market regime detection with hidden Markov models and language models applied to news. It
+also includes point-in-time index membership, price and fundamental data, and an automated daily
+pipeline on Google Cloud. Its code, data and the strategies still under evaluation remain private.
+
+The examples here are deliberately simple: long only and on daily data, with trading costs
+included. Written with the help of AI assistants.
