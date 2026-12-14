@@ -40,7 +40,8 @@ accepting or killing an idea.
 
 ### Portfolio and risk
 
-Several small, weakly correlated edges are better than one large, fragile one. Equal weight is the
+Several small, weakly correlated edges are preferable to one large, fragile one, provided each
+holds up on its own. Equal weight is the
 reference, and results are always compared with simply buying the market. Positions are scaled by
 volatility, with a target for the whole portfolio and limits per asset, sector, liquidity and total
 exposure. Correlation is also measured in the worst months, when it tends to rise, and sizing
