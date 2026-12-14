@@ -1,0 +1,57 @@
+"""What happens if you pick the best of several lookbacks?
+
+    python run_multiplicity.py
+"""
+
+from __future__ import annotations
+
+import numpy as np
+from run_example import load
+
+from quant_lab import data, significance, strategy
+from quant_lab.engine import run_backtest
+
+LOOKBACKS = [21, 42, 63, 84, 105, 126, 189, 252, 315, 378]  # every one is reported
+
+
+def main() -> None:
+    config, close, open_, dollar_volume, _, costs = load()
+    universe = data.membership(close, max(LOOKBACKS) + 1)  # same universe for all
+    month_ends = strategy.month_ends(close.index)
+    first = month_ends[universe.loc[month_ends].all(axis=1)][0]
+
+    def returns_of(weights):
+        result = run_backtest(
+            open_.loc[first:],
+            close.loc[first:],
+            weights.loc[first:],
+            costs,
+            dollar_volume=dollar_volume.loc[first:],
+            membership=universe.loc[first:],
+        )
+        return result.equity.pct_change().dropna()
+
+    runs = {n: returns_of(strategy.trend_weights(close, universe, n)) for n in LOOKBACKS}
+    sharpes = {n: significance.sharpe(r.to_numpy()) for n, r in runs.items()}
+    for n, value in sharpes.items():
+        print(f"  lookback {n:3d} days: Sharpe {value:.2f}")
+
+    best = max(sharpes, key=sharpes.get)
+    dispersion = float(np.std(list(sharpes.values()), ddof=1))
+    low, high = significance.bootstrap_sharpe_interval(runs[best])
+    passive = returns_of(strategy.equal_weights(close, universe))
+    print(f"\nBest of {len(LOOKBACKS)}: {best} days, Sharpe {sharpes[best]:.2f}")
+    print(f"  90 % bootstrap interval          {low:.2f} to {high:.2f}")
+    print(f"  probabilistic Sharpe (vs 0)      {significance.probabilistic_sharpe(runs[best]):.2f}")
+    print(
+        "  deflated Sharpe (vs best of luck) "
+        f"{significance.deflated_sharpe(runs[best], len(LOOKBACKS), dispersion):.2f}"
+    )
+    print(
+        "  vs equal weight: probability the excess return is positive "
+        f"{significance.probabilistic_sharpe(runs[best] - passive):.2f}"
+    )
+
+
+if __name__ == "__main__":
+    main()

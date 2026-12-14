@@ -1,0 +1,10 @@
+# Fixed before the first run. Nothing here was tuned on the results.
+tickers: [SPY, EFA, EEM, IEF, TLT, LQD, HYG, GLD, DBC, VNQ]
+start: "2007-01-01"
+end: "2025-01-01"   # exclusive: data from 2025 on is kept untouched
+lookback_days: 252  # also the history an asset needs before entering the universe
+benchmark_60_40: {SPY: 0.6, IEF: 0.4}
+costs:
+  commission_bps: 1.0
+  spread_at_reference_bps: 1.0
+  impact_coefficient_bps: 50.0
