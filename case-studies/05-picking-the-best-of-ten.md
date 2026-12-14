@@ -2,7 +2,7 @@
 
 ## The question
 
-The example uses a 252-day trend filter, fixed in advance. What if several had been tried and only
+The [trend filter example](../run_example.py) uses a 252-day lookback, fixed in advance. What if several had been tried and only
 the best one shown?
 
 Run it: [`run_multiplicity.py`](../run_multiplicity.py).

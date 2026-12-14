@@ -76,35 +76,20 @@ not guarantee an edge.
 Next steps: data that includes delisted companies, larger universes and paper trading the
 candidates, since only new data can confirm them.
 
-## Run the example
+## Run the code
 
 ```bash
 pip install -r requirements.txt
-python run_example.py       # the example below
-python run_signals.py       # case study 1
-python run_ml.py            # case study 2
-python run_multiplicity.py  # case study 5
-python run_volatility.py    # case study 7
+python run_signals.py       # case 1
+python run_ml.py            # case 2
+python run_multiplicity.py  # case 5
+python run_volatility.py    # case 7
+python run_example.py       # the whole chain on a simple trend filter
 pytest
 ```
 
-It downloads ten ETFs, checks the data, builds a point-in-time universe, runs a textbook trend
-filter and compares it with two simple alternatives. Parameters are in
-[`config/example.yaml`](config/example.yaml) and were not tuned on the results.
-
-2008-04 to 2024-12, after costs, cash earning nothing, Sharpe with a zero risk-free rate:
-
-| | CAGR | Sharpe | Max drawdown | Worst day | Worst month | Orders/year |
-|---|---|---|---|---|---|---|
-| Trend filter | 3.2 % | 0.53 | -15.2 % | -4.1 % | -6.2 % | 63 |
-| Equal weight | 4.8 % | 0.48 | -34.5 % | -5.5 % | -15.2 % | 88 |
-| 60/40 (SPY/IEF) | 8.1 % | 0.75 | -31.8 % | -5.5 % | -10.3 % | 23 |
-
-![Equity and drawdown of the example](figures/example.png)
-
-**Reading it:** the trend filter roughly halves the drawdown and gives up return. It does not beat
-60/40 on Sharpe. The example is here to show the process, not to sell an edge. Yahoo Finance data
-can be revised, so your figures may differ slightly.
+The runnable cases use ten ETFs ([`config/example.yaml`](config/example.yaml)). Data is downloaded
+from Yahoo Finance, which can revise it, so figures may differ slightly.
 
 ## The safeguards
 
@@ -133,5 +118,5 @@ strategies still under evaluation stay private.
 ## Limits
 
 - Long only, daily bars, no taxes, no borrowing costs.
-- The example universe is ten ETFs chosen today, which is itself a mild form of hindsight.
+- The universe of the runnable cases is ten ETFs chosen today, which is itself a mild form of hindsight.
 - Written with the help of AI assistants.
