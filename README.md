@@ -1,61 +1,77 @@
 # quant-research-lab
 
-**Systematic strategy research, from idea to portfolio: how I find signals, test them and decide
-what to discard.**
+**Systematic strategy research: how signals are found, tested and discarded.**
 
 This is a condensed, self-contained slice of a larger private project.
 
+## Systematic investing: from idea to live trading
+
+### Ideas
+
+Price and volume, fundamentals, events, flows, macro and news. Ideas come from published research,
+from how each market works and from looking at the data. None is accepted without testing,
+published ones included.
+
+### Signals
+
+Each idea is turned into something measurable, with its universe and horizon. The first check,
+without stops or targets, is whether the signal carries information and whether that exceeds its
+cost. Only then is the strategy designed: the parameters specific to the signal (windows,
+thresholds, filters, number of positions) and the exits (stop loss, take profit, holding period).
+The fewer the better. The result should not depend on an exact value, and the number of
+combinations tried is reported.
+
+### Validation
+
+No information from the future, realistic costs, a random control and a reserved period. Each
+strategy is presented with annual return, Sharpe ratio, maximum drawdown, trades per year and
+worst day and month. The more is tried, the easier it is to succeed by chance: the Sharpe ratio is
+corrected for the number of attempts (deflated Sharpe) and measured against the passive
+alternative, not only against zero. "This data cannot tell" is a better answer than wrongly
+accepting or killing an idea.
+
+### Portfolio and risk
+
+Several small, weakly correlated edges are better than one large, fragile one. Equal weight is the
+reference, and results are always compared with simply buying the market. Positions are scaled by
+volatility, with a target for the whole portfolio and limits per asset, sector, liquidity and total
+exposure. Correlation is also measured in the worst months, when it tends to rise, and sizing
+allows for losses worse than those observed.
+
+### Execution and monitoring
+
+The live strategy is checked against the simulation and monitored from then on. Risk controls and
+stop conditions are written down before starting.
+
 ## What is inside
 
-| Stage | Question | What I found | Runs here |
+| Stage | Question | Finding | Runs here |
 |---|---|---|---|
 | Signals | [1. Does a signal carry information, and pay?](case-studies/01-does-a-signal-carry-information.md) | Short-term reversal is there and does not pay | Yes |
 | Models | [2. Does machine learning help?](case-studies/02-machine-learning-vs-a-simple-rule.md) | A simple rule wins | Yes |
 | Validation | [3. How much was bias?](case-studies/03-from-a-paper-to-an-honest-number.md) | A published method: Sharpe 1.28 became 0.54 | No |
 | Validation | [4. What can the data detect?](case-studies/04-what-the-data-can-detect.md) | Nothing below about 2.5 points a year | No |
-| Validation | [5. What if I pick the best?](case-studies/05-picking-the-best-of-ten.md) | A deflated Sharpe against zero misleads | Yes |
+| Validation | [5. What if only the best is shown?](case-studies/05-picking-the-best-of-ten.md) | A deflated Sharpe against zero misleads | Yes |
 | Strategies | [6. Do technical rules work in FX?](case-studies/06-technical-rules-in-fx.md) | None of five passed | No |
 | Risk | [7. Does a better volatility forecast help?](case-studies/07-forecasting-volatility.md) | Not in this portfolio | Yes |
 
 Cases that do not run here rest on data and code that stay in the private project.
 
-## How I look for ideas
+## What has not been proven, and why
 
-Each idea goes through a funnel, and most should stop early.
-
-1. **Write it down before touching data.** Who is on the other side and why would they keep paying?
-   What does it cost to trade? How much data would be needed to see it?
-2. **Look for information before building a strategy.** Compare what follows the signal with a
-   matched control, across several horizons, with the cost drawn on top. No stops or targets yet
-   ([example](case-studies/01-does-a-signal-carry-information.md)).
-3. **Log every result, including the failures**, so that multiple testing is counted across a
-   whole family of ideas rather than one experiment at a time.
-4. **Build only what survives**: execution, selectivity and combining signals come next.
-5. **Confirm on data not seen** (other assets, other venues) or forward, with paper trading.
-
-The verdicts are "candidate for paper trading", "parked" or "discarded". Never "proven": history
-alone rarely proves an edge.
-
-I also tested the process itself. Injecting synthetic edges of known size showed that my earlier
-acceptance rules would pass a strategy with a true Sharpe of 0.5 only 31 % of the time in FX and
-18 % in crypto. I changed the rules.
-
-## What I have not proven, and why
-
-I do not have a strategy with a demonstrated edge. A few candidates are worth testing with paper
-trading. Some of the reasons are about data:
+No strategy here has a demonstrated edge. A few candidates are worth testing with paper trading. Some of the reasons are about data:
 
 - **Power.** With 30 stocks and 8 years, nothing below about 2.5 percentage points a year can be
   seen ([case 4](case-studies/04-what-the-data-can-detect.md)). Many published edges are smaller.
-- **Survivorship.** My equity panel lacks companies delisted before 2016: about 7 % of the 2012
+- **Survivorship.** The equity panel lacks companies delisted before 2016: about 7 % of the 2012
   index members are missing, which flatters any long-only result from those years.
-- **Universe.** I had no reliable point-in-time membership for smaller-company indices, where
-  inefficiencies may be larger. That is a hypothesis, not something I have shown.
+- **Universe.** There was no reliable point-in-time membership for smaller-company indices, where
+  inefficiencies may be larger. That is a hypothesis, not something shown here.
 
 Others are not: trading costs, a lot of competition for the same ideas, and acceptance rules that
-were too strict in my first months. Better data would not guarantee an edge.
+were too strict in the early months. Better data would not guarantee an edge.
 
-What I would do next: delisting-free data, broader universes, and forward testing of the
+Next steps: delisting-free data, broader universes, and forward testing of the
 candidates, which is the only confirmation that history cannot give.
 
 ## Run the example

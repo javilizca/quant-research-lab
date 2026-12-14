@@ -2,8 +2,8 @@
 
 ## The question
 
-The example uses a 252-day trend filter, fixed in advance. What if I had tried several and shown
-the best one?
+The example uses a 252-day trend filter, fixed in advance. What if several had been tried and only
+the best one shown?
 
 Run it: [`run_multiplicity.py`](../run_multiplicity.py).
 
@@ -18,7 +18,7 @@ Sharpe ratios across lookbacks of 21 to 378 days range from 0.54 to 0.79. The be
 | Deflated Sharpe ratio (10 trials, against zero) | 1.00 | survives the multiplicity |
 | Probabilistic Sharpe of the return in excess of equal weight | **0.13** | no evidence it adds anything |
 
-## What I learned
+## Lessons
 
 For a long-only strategy, beating zero is close to automatic: simply holding the assets does that.
 A deflated Sharpe of 1.00 here says nothing about skill. The comparison that matters is against

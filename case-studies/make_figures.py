@@ -1,6 +1,6 @@
 """Figures for the case studies.
 
-The inputs are aggregate results from my private research repository (paid data
+The inputs are aggregate results from the private research repository (paid data
 that cannot be redistributed), so they appear here as constants.
 """
 

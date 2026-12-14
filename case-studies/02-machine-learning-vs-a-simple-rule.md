@@ -33,7 +33,7 @@ Monthly portfolios after costs:
 | Momentum rule | 7.6 % | **0.68** | -19.4 % | -4.2 % |
 | Equal weight | 4.9 % | 0.58 | -19.9 % | -5.5 % |
 
-## What I learned
+## Lessons
 
 Neither model could be told apart from chance, and both did worse than doing nothing clever. With
 ten assets and a few noisy inputs there is very little for a model to learn. A simple baseline and

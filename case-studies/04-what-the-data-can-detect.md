@@ -4,8 +4,8 @@
 
 ## The question
 
-I kept running experiments that ended in "not significant". That can mean the idea is wrong, or
-that the data could never have shown it. I measured which.
+Many experiments ended in "not significant". That can mean the idea is wrong, or that the data
+could never have shown it. This measures which.
 
 ## Method
 
@@ -29,8 +29,8 @@ portfolios needed an effect 1.3 to 2.8 times larger than random ones, so this is
 ## Consequences
 
 - The number of names is the lever. Holding period hardly matters.
-- An idea that promises 1-2 pp a year is not testable here with 30 stocks. I stopped testing
-  them that way.
+- An idea that promises 1-2 pp a year is not testable here with 30 stocks, so such ideas are no
+  longer tested that way.
 
 ## Limits
 

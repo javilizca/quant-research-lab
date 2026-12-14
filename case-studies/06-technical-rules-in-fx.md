@@ -27,7 +27,7 @@ The intraday data and code are in the private project.
 None met the pre-registered criteria. The last one was positive but too weak to distinguish from
 luck (t = 0.65), and the test had low power (22 %).
 
-## What I learned
+## Lessons
 
 - Intraday FX does mean-revert, but the effect shrank between the two periods and fell below cost.
 - Fibonacci levels performed like arbitrary levels.
