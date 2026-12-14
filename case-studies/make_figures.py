@@ -17,7 +17,7 @@ FIGURES = Path(__file__).parent.parent / "figures"
 
 
 def sharpe_bars() -> None:
-    labels = ["Today's members,\nno costs", "Point-in-time\nmembers", "Point-in-time\n+ costs",
+    labels = ["Today's index list,\nno costs", "Point-in-time\nmembers", "Point-in-time\n+ costs",
               "S&P 500\nbuy and hold"]
     values = [1.28, 0.61, 0.54, 0.71]
     fig, ax = plt.subplots(figsize=(8, 4))

@@ -16,7 +16,7 @@ Sharpe ratios across lookbacks of 21 to 378 days range from 0.54 to 0.79. The be
 | 90 % block-bootstrap interval of the Sharpe | 0.41 to 1.15 | wide, after 16 years |
 | Probabilistic Sharpe ratio against zero | 1.00 | "surely positive" |
 | Deflated Sharpe ratio (10 trials, against zero) | 1.00 | survives the multiplicity |
-| Same test on the return in excess of equal weight | **0.13** | no evidence it adds anything |
+| Probabilistic Sharpe of the return in excess of equal weight | **0.13** | no evidence it adds anything |
 
 ## What I learned
 

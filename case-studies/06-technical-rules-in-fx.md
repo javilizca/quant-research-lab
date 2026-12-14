@@ -12,6 +12,8 @@ Do classic technical rules pay for their costs in intraday currency trading?
 3. Froze five strategies and their pass criteria in writing before opening 2018-2024.
 4. Ran once, with measured spreads.
 
+The intraday data and code are in the private project.
+
 ## Result
 
 | Strategy | Trades | Gross (bps) | Cost (bps) | Net (bps) |

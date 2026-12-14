@@ -1,12 +1,23 @@
 # quant-research-lab
 
-**The number a backtest prints should be the one you can expect to live with.**
+**Systematic strategy research, from idea to portfolio: how I find signals, test them and decide
+what to discard.**
 
-Research on systematic strategies, from the idea to the portfolio. This is a condensed,
-self-contained slice of a larger private project: how ideas are chosen and tested, the engine and
-its safeguards, and what I learned.
+This is a condensed, self-contained slice of a larger private project.
 
-![Sharpe ratio step by step](figures/sharpe.png)
+## What is inside
+
+| Stage | Question | What I found | Runs here |
+|---|---|---|---|
+| Signals | [1. Does a signal carry information, and pay?](case-studies/01-does-a-signal-carry-information.md) | Short-term reversal is there and does not pay | Yes |
+| Models | [2. Does machine learning help?](case-studies/02-machine-learning-vs-a-simple-rule.md) | A simple rule wins | Yes |
+| Validation | [3. How much was bias?](case-studies/03-from-a-paper-to-an-honest-number.md) | A published method: Sharpe 1.28 became 0.54 | No |
+| Validation | [4. What can the data detect?](case-studies/04-what-the-data-can-detect.md) | Nothing below about 2.5 points a year | No |
+| Validation | [5. What if I pick the best?](case-studies/05-picking-the-best-of-ten.md) | A deflated Sharpe against zero misleads | Yes |
+| Strategies | [6. Do technical rules work in FX?](case-studies/06-technical-rules-in-fx.md) | None of five passed | No |
+| Risk | [7. Does a better volatility forecast help?](case-studies/07-forecasting-volatility.md) | Not in this portfolio | Yes |
+
+Cases that do not run here rest on data and code that stay in the private project.
 
 ## How I look for ideas
 
@@ -16,7 +27,7 @@ Each idea goes through a funnel, and most should stop early.
    What does it cost to trade? How much data would be needed to see it?
 2. **Look for information before building a strategy.** Compare what follows the signal with a
    matched control, across several horizons, with the cost drawn on top. No stops or targets yet
-   ([example](case-studies/06-does-a-signal-carry-information.md)).
+   ([example](case-studies/01-does-a-signal-carry-information.md)).
 3. **Log every result, including the failures**, so that multiple testing is counted across a
    whole family of ideas rather than one experiment at a time.
 4. **Build only what survives**: execution, selectivity and combining signals come next.
@@ -29,30 +40,13 @@ I also tested the process itself. Injecting synthetic edges of known size showed
 acceptance rules would pass a strategy with a true Sharpe of 0.5 only 31 % of the time in FX and
 18 % in crypto. I changed the rules.
 
-## Case studies
-
-1. [From a published method to an honest number](case-studies/01-from-a-paper-to-an-honest-number.md):
-   Sharpe 1.33 became 0.54 once survivorship bias and costs were fixed.
-2. [What can this data detect at all?](case-studies/02-what-the-data-can-detect.md): power
-   analysis before testing ideas.
-3. [Five technical strategies in FX, all rejected](case-studies/03-technical-rules-in-fx.md):
-   pre-registration in practice.
-4. [Forecasting volatility](case-studies/04-forecasting-volatility.md): a better forecast, not a
-   better portfolio.
-5. [Picking the best of ten](case-studies/05-picking-the-best-of-ten.md): why a deflated Sharpe
-   of 1.00 can mean nothing.
-6. [Does a signal carry information?](case-studies/06-does-a-signal-carry-information.md): one that
-   is real but does not pay, and one that might pay but is uncertain.
-7. [Machine learning against a simple rule](case-studies/07-machine-learning-vs-a-simple-rule.md):
-   the simple rule wins.
-
 ## What I have not proven, and why
 
 I do not have a strategy with a demonstrated edge. A few candidates are worth testing with paper
 trading. Some of the reasons are about data:
 
 - **Power.** With 30 stocks and 8 years, nothing below about 2.5 percentage points a year can be
-  seen ([case 2](case-studies/02-what-the-data-can-detect.md)). Many published edges are smaller.
+  seen ([case 4](case-studies/04-what-the-data-can-detect.md)). Many published edges are smaller.
 - **Survivorship.** My equity panel lacks companies delisted before 2016: about 7 % of the 2012
   index members are missing, which flatters any long-only result from those years.
 - **Universe.** I had no reliable point-in-time membership for smaller-company indices, where
@@ -69,10 +63,10 @@ candidates, which is the only confirmation that history cannot give.
 ```bash
 pip install -r requirements.txt
 python run_example.py       # the example below
-python run_signals.py       # case study 6
-python run_volatility.py    # case study 4
-python run_ml.py            # case study 7
+python run_signals.py       # case study 1
+python run_ml.py            # case study 2
 python run_multiplicity.py  # case study 5
+python run_volatility.py    # case study 7
 pytest
 ```
 

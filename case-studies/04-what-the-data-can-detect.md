@@ -12,6 +12,9 @@ that the data could never have shown it. I measured which.
 Random portfolios drawn from a point-in-time S&P 500 universe (about 450 liquid names a day),
 2012-2019, 200 draws per configuration. No signal involved: this measures the instrument.
 
+The portfolios and prices come from the private project; [`power.py`](../src/quant_lab/power.py)
+holds the formula.
+
 ## Result
 
 The whole grid collapses into one empirical constant, the stock-specific volatility of an average
