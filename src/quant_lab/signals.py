@@ -13,7 +13,11 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from quant_lab.trades import t_statistic
+
+def t_statistic(values: np.ndarray) -> float:
+    """Mean divided by its standard error. Assumes independent observations."""
+    values = np.asarray(values, dtype=float)
+    return float(values.mean() / (values.std(ddof=1) / np.sqrt(len(values))))
 
 
 def forward_returns(open_: pd.DataFrame, horizon: int) -> pd.DataFrame:

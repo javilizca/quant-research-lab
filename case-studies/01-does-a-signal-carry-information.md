@@ -31,7 +31,7 @@ Signals and holding periods were fixed before running, and every result is shown
 Run it: [`run_signals.py`](../run_signals.py). Yahoo revises prices, so the last decimal can differ
 between downloads.
 
-## Step 1: is there information?
+## Is there information, and does it pay?
 
 ### Method
 
@@ -85,56 +85,11 @@ prices, and market impact).
   done as well. The t statistic also penalises a signal whose results swing a lot, which is why
   reversal reaches only 1.9.
 
-## Step 2: with exit rules
-
-### Method
-
-Step 1 asks whether there is information. A strategy also has to decide when to get out, so the
-same picks are traded with a **stop loss** (sell if the price falls a set distance, to limit the
-loss) and a **take profit** (sell if it rises twice that distance, to lock in the gain). The stop
-distance is two typical weekly moves of each asset, so it is wider for volatile ones. Both were
-fixed before running and are checked at each close.
-
-Results are given in **R**: the gain or loss of a trade divided by what was risked, the distance to
-the stop. Losing that whole distance is -1 R and earning twice as much is +2 R, which makes calm
-and volatile assets comparable. Markets tend to rise, so a positive R proves nothing on its own:
-each figure is followed, in brackets, by the result of the same trade in all ten assets.
-
-### Results
-
-Mean R of the signal's picks (all ten assets):
-
-| Signal | Days held | No exits | Stop loss | Stop loss and take profit |
-|---|---|---|---|---|
-| Momentum | 5 | 0.04 (0.02) | 0.04 (0.02) | 0.04 (0.02) |
-| Momentum | 21 | 0.21 (0.09) | 0.17 (0.10) | 0.18 (0.10) |
-| Momentum | 63 | 0.58 (0.35) | 0.35 (0.28) | 0.26 (0.20) |
-| Reversal | 5 | 0.02 (0.02) | 0.02 (0.02) | 0.02 (0.02) |
-| Reversal | 21 | 0.04 (0.09) | 0.05 (0.10) | 0.04 (0.10) |
-| Reversal | 63 | 0.21 (0.35) | 0.19 (0.28) | 0.09 (0.20) |
-
-t statistic of the difference between the two:
-
-| Signal | Days held | No exits | Stop loss | Stop loss and take profit |
-|---|---|---|---|---|
-| Momentum | 5 | 2.4 | 2.3 | 2.3 |
-| Momentum | 21 | 2.4 | 1.8 | 2.0 |
-| Momentum | 63 | 1.7 | 0.5 | 0.6 |
-| Reversal | 5 | 0.1 | 0.3 | 0.3 |
-| Reversal | 21 | -1.3 | -1.2 | -1.5 |
-| Reversal | 63 | -1.1 | -0.8 | -1.1 |
-
-### Interpretation
-
-Neither exit helped. At 63 days, momentum falls from 0.58 R to 0.35 with the stop and to 0.26
-with both. Holding all ten also does worse with exits: these assets mostly rose, and leaving early
-meant missing part of that. Momentum looks stronger here than in step 1, because R gives more
-weight to calm assets, but many cases were tried and a t of 2.4 is weak evidence.
-
 ## Conclusion
 
 Neither signal is ready to become a strategy. Reversal is visible but too small to pay for itself.
-Momentum is large enough, but this data cannot separate it clearly from luck. Detecting a signal
+Momentum is large enough, but this data cannot separate it clearly from luck. Since neither
+passes, no exit rules are designed for them. Detecting a signal
 and making money from it are different questions.
 
 ## Limits

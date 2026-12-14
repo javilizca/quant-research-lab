@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_lab.signals import forward_returns, information_profile
+from quant_lab.signals import forward_returns, information_profile, t_statistic
 
 INDEX = pd.bdate_range("2015-01-01", periods=1000)
 
@@ -29,3 +29,7 @@ def test_noise_is_not_detected():
     open_ = 100 * (1 + random_frame(1)).cumprod()
     result = information_profile(random_frame(2), open_, 5, draws=200)
     assert 0.02 < result["p_random"] < 0.98
+
+
+def test_t_statistic():
+    assert t_statistic(np.array([1.0, 2.0, 3.0])) == pytest.approx(2.0 / (1.0 / np.sqrt(3)))
