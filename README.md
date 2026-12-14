@@ -59,10 +59,10 @@ stop conditions are written down before starting.
 | Signals | [1. Does a signal carry information, and pay?](case-studies/01-does-a-signal-carry-information.md) | Short-term reversal is there and does not pay | Yes |
 | Models | [2. Does machine learning help?](case-studies/02-machine-learning-vs-a-simple-rule.md) | A simple rule wins | Yes |
 | Validation | [3. How much was bias?](case-studies/03-from-a-paper-to-an-honest-number.md) | A published method: Sharpe 1.28 became 0.54 | No |
-| Validation | [4. What can the data detect?](case-studies/04-what-the-data-can-detect.md) | Nothing below about 2.5 points a year | No |
+| Validation | [4. How small an effect can be detected?](case-studies/04-what-the-data-can-detect.md) | Nothing below about 2.5 points a year | No |
 | Validation | [5. What if only the best is shown?](case-studies/05-picking-the-best-of-ten.md) | A deflated Sharpe against zero misleads | Yes |
-| Strategies | [6. Do technical rules work in FX?](case-studies/06-technical-rules-in-fx.md) | None of five passed | No |
-| Risk | [7. Does a better volatility forecast help?](case-studies/07-forecasting-volatility.md) | Not in this portfolio | Yes |
+| Strategies | [6. Do technical rules pay in FX?](case-studies/06-technical-rules-in-fx.md) | None of five passed | No |
+| Risk | [7. Does a better volatility forecast help the portfolio?](case-studies/07-forecasting-volatility.md) | Not in this portfolio | Yes |
 | Portfolio | [8. Do weak signals add up?](case-studies/08-combining-weak-signals.md) | Not beyond the best one alone | Yes |
 
 Cases that do not run here rest on data and code that stay in the private project.

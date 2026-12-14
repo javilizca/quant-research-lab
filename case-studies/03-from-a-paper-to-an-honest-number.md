@@ -1,33 +1,39 @@
-# From a published method to an honest number: Sharpe 1.28 became 0.54
+# How much of a backtest was bias?
 
 **Short answer:** most of it. A Sharpe of 1.28 became 0.54, below buying the index.
 
 ![Sharpe ratio step by step](../figures/sharpe.png)
 
-## Starting point
+## The strategy
 
 The idea comes from Jeong and Gu, "Pro Trader RL", *Expert Systems with Applications* 254 (2024):
 technical buy signals on stocks, with reinforcement learning deciding what to buy and sell. The
 version measured here is simpler and does not use reinforcement learning:
 
-1. A technical rule (dual momentum) proposes which S&P 500 stocks to buy.
-2. A gradient-boosted classifier, trained on 2005-2018, ranks those proposals.
+1. A technical rule proposes S&P 500 stocks: those above their 200-day average and above their
+   price of a year ago.
+2. A gradient boosting model, trained on 2005-2018, ranks those proposals.
 3. At most 10 positions are held.
 4. A position is closed at +5 %, at -2.5 % or after 5 days.
 
-It first reported an out-of-sample Sharpe of 1.33.
+It first reported a Sharpe of 1.33 on data not used for training.
 
-Reading the code raised two suspects. Commissions were set to zero. And the stocks to choose from
-were the members of the index **on the day of the study**, used for every past year. So in 2019 the
-backtest could buy a company that only joined the index years later, precisely because its price
-had risen so much in between. Nobody could have known that in 2019.
+## Method
 
-## Measurements
+Reading the code raised two suspects:
 
-Test period 2018-10 to 2024-12, never used in training. Same trained model in every row.
-"Point-in-time" means that on each date only the companies then in the index can be bought. The
-engine was rebuilt with deterministic tie-breaking, so the original setup reads 1.28 rather than
-the 1.33 first reported.
+- **No commissions.** Trading was free.
+- **Today's list of companies.** The stocks to choose from were the members of the index on the day
+  of the study, used for every past year. In 2019 the backtest could buy a company that only joined
+  the index years later, precisely because its price had risen so much in between.
+
+Each one is corrected separately and then both together. **Point-in-time** means that on each date
+only the companies then in the index can be bought. The model is the same in every row.
+
+The test period is 2018-10 to 2024-12. The engine was rebuilt so that ties are always broken the
+same way, which is why the original setup reads 1.28 rather than 1.33.
+
+## Results
 
 | Scenario | Sharpe | CAGR | Max drawdown |
 |---|---|---|---|
@@ -37,20 +43,19 @@ the 1.33 first reported.
 | **Point-in-time members, with costs** | **0.54** | **12.2 %** | **-38.1 %** |
 | S&P 500 buy and hold | 0.71 | 13.0 % | -33.9 % |
 
-## Conclusions
+## Interpretation
 
-- Survivorship bias did most of the damage: testing on today's winners.
-- The honest version did not beat buy and hold, and had a deeper drawdown.
-- It turned over the portfolio about 130 times a year, paying 2.1 % of capital in costs.
-- Ten names produced 64 % of the profit.
+Most of the result came from choosing among companies already known to have done well. Once that is
+corrected, the strategy does not beat buying the index and falls further on the way.
 
-## What this does not say
+Two more things weigh against it: it replaced the whole portfolio about 130 times a year, paying
+2.1 % of capital in costs, and ten stocks produced 64 % of the profit.
 
-Data is from paid providers, so this case cannot be re-run from this repository.
+Since this study, costs and a point-in-time universe are part of the engine and cannot be switched
+off by accident.
 
-It is not a like-for-like reproduction of the paper: universe, data and details differ. It shows
-what **this** implementation was really worth.
+## Limits
 
-## What changed afterwards
-
-Costs and a point-in-time universe became part of the engine, not options.
+- Data comes from paid providers, so this case cannot be run from this repository.
+- It does not reproduce the paper: universe, data and details differ. It shows what this
+  implementation was worth.

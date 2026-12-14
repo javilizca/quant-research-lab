@@ -1,37 +1,60 @@
-# Five technical strategies in FX, all rejected
+# Do technical rules pay in intraday currency trading?
 
 **Short answer:** no. None of the five strategies passed the criteria written beforehand.
 
 ## The question
 
-Do classic technical rules pay for their costs in intraday currency trading?
+Classic technical rules are widely used on currencies. The question is whether they earn more than
+they cost when positions last hours.
 
 ## Method
 
-1. Explored 31 rules (oscillators, breakouts, pivots, Fibonacci levels, trend lines) on 9 pairs,
-   15-minute and 1-hour bars, **2010-2017 only**.
-2. Compared Fibonacci levels against **arbitrary control levels**.
-3. Froze five strategies and their pass criteria in writing before opening 2018-2024.
-4. Ran once, with measured spreads.
+1. 31 rules (oscillators, breakouts, pivots, Fibonacci levels, trend lines) were explored on 9
+   currency pairs, with 15-minute and 1-hour bars, using **2010-2017 only**.
+2. Fibonacci levels were compared with arbitrary levels, to see whether they are special.
+3. Five strategies were chosen, and the conditions to accept them were written down before looking
+   at 2018-2024 (*pre-registration*).
+4. They were run once on 2018-2024, with measured trading costs.
+
+The five strategies:
+
+- **Asian-session breakout, faded:** bet against a price that breaks its recent range overnight.
+- **Oscillators together:** bet on a reversal when three indicators of excess agree.
+- **Pivot rejection in Asia:** bet on a reversal when the price touches a level taken from the
+  previous day and turns back.
+- **False breakout:** the same when, in a quiet market, the price pokes beyond yesterday's high or
+  low and returns.
+- **Commodity currencies:** the four above together, on the Australian and New Zealand dollars.
+
+To pass, a strategy had to make money after costs, do so in both halves of the period and without
+its best 1 % of trades, beat entries at random times and be unlikely to be luck after five attempts.
 
 The intraday data and code are in the private project.
 
-## Result
+## Results
 
-| Strategy | Trades | Gross (bps) | Cost (bps) | Net (bps) |
+Average result per trade, in basis points (100 bps = 1 %):
+
+| Strategy | Trades | Before costs | Cost | After costs |
 |---|---|---|---|---|
-| Fade the Asian-session breakout | 3,621 | +1.39 | 2.45 | -1.07 |
-| Oscillator confluence | 5,114 | -0.13 | 2.39 | -2.52 |
+| Asian-session breakout, faded | 3,621 | +1.39 | 2.45 | -1.07 |
+| Oscillators together | 5,114 | -0.13 | 2.39 | -2.52 |
 | Pivot rejection in Asia | 2,254 | +1.52 | 2.48 | -0.96 |
-| False breakout in a range | 2,945 | -0.07 | 2.41 | -2.49 |
-| Reversion in commodity currencies | 1,960 | +4.28 | 3.13 | +1.14 |
+| False breakout | 2,945 | -0.07 | 2.41 | -2.49 |
+| Commodity currencies | 1,960 | +4.28 | 3.13 | +1.14 |
 
-None met the pre-registered criteria. The last one was positive but too weak to distinguish from
-luck (t = 0.65), and the test had low power (22 %).
+## Interpretation
 
-## Lessons
+Only the last one made money, and too little to tell it apart from luck: its t statistic is 0.65,
+when more than 2 was needed. The test was also weak for it, with a 22 % chance of passing even if
+the effect were real.
 
-- Intraday FX does mean-revert, but the effect shrank between the two periods and fell below cost.
-- Fibonacci levels performed like arbitrary levels.
-- Stops made things worse in a mean-reverting market.
-- Writing the criteria first is what made it easy to say no to the fifth strategy.
+In these pairs, prices do tend to turn back after sharp moves, but the effect shrank between the two
+periods and fell below the cost. Fibonacci levels behaved like arbitrary levels, and adding stop
+losses made the results worse. Having written the conditions first left no room to argue for the
+fifth strategy afterwards.
+
+## Limits
+
+- Results apply to holding periods of hours in these currencies, not to longer ones.
+- The data and code are private, so this case cannot be run from this repository.

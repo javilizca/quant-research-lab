@@ -1,4 +1,4 @@
-# What can this data detect at all?
+# How small an effect can the data detect?
 
 **Short answer:** with 30 stocks and 8 years, nothing below about 2.5 percentage points a year.
 
@@ -6,35 +6,40 @@
 
 ## The question
 
-Many experiments ended in "not significant". That can mean the idea is wrong, or that the data
-could never have shown it. This measures which.
+Many experiments ended in "not significant". That can mean that the idea is wrong, or that the data
+could never have shown it. To tell the two apart, the smallest detectable effect is needed: the
+annual advantage over the index that would stand out from luck.
 
 ## Method
 
-Random portfolios drawn from a point-in-time S&P 500 universe (about 450 liquid names a day),
-2012-2019, 200 draws per configuration. No signal involved: this measures the instrument.
+Portfolios are drawn at random from the S&P 500 stocks of each date (about 450 liquid names a day),
+2012-2019, 200 times for each size. No signal is involved, so all the differences with the index are
+luck, and their spread shows how large an advantage must be to rise above it (a t statistic of
+about 2).
 
-The portfolios and prices come from the private project; [`power.py`](../src/quant_lab/power.py)
-holds the formula.
+The portfolios and prices come from the private project.
 
-## Result
+## Results
 
-The whole grid collapses into one empirical constant, the stock-specific volatility of an average
-name: about **22 % a year**. Everything else is arithmetic
+The spread depends mainly on one number: how much an average stock moves on its own, apart from the
+market. It is about **22 % a year**. With it, the smallest detectable effect follows from a formula
 ([`power.py`](../src/quant_lab/power.py)):
 
     minimum effect ≈ 2 * sigma * sqrt((1 - n/N) / n) / sqrt(years)
 
-With 30 stocks and 8 years, nothing below about 2.5 to 2.7 percentage points a year is visible. Real
-portfolios needed an effect 1.3 to 2.8 times larger than random ones, so this is a floor.
+where `sigma` is that 22 %, `n` the stocks held and `N` the stocks to choose from.
 
-## Consequences
+With 30 stocks and 8 years it is between 2.5 and 2.7 percentage points a year. Real portfolios
+needed an effect 1.3 to 2.8 times larger than random ones, so this is the best case.
 
-- The number of names is the lever. Holding period hardly matters.
-- An idea that promises 1-2 pp a year is not testable here with 30 stocks, so such ideas are no
+## Interpretation
+
+- **The number of stocks is what matters.** More names shrink the noise; the holding period hardly
+  changes it.
+- An idea that promises 1 or 2 points a year cannot be tested with 30 stocks. Such ideas are no
   longer tested that way.
 
 ## Limits
 
-The panel is missing some companies that were delisted before 2016, which probably makes the
-volatility figure, and so the detectable effect, a lower bound.
+The data is missing some companies that stopped trading before 2016, which probably makes the 22 %,
+and so the detectable effect, smaller than it really is.
