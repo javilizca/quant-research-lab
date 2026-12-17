@@ -61,7 +61,7 @@ stop conditions are written down before starting.
 | Validation | [3. How much was bias?](case-studies/03-from-a-paper-to-an-honest-number.md) | A published method: Sharpe 1.28 became 0.54 | No |
 | Validation | [4. How small an effect can be detected?](case-studies/04-what-the-data-can-detect.md) | Nothing below about 2.5 points a year | No |
 | Validation | [5. What if only the best is shown?](case-studies/05-picking-the-best-of-ten.md) | A deflated Sharpe against zero misleads | Yes |
-| Strategies | [6. Do technical rules pay in FX?](case-studies/06-technical-rules-in-fx.md) | None of five passed | No |
+| Strategies | [6. Do technical rules pay in FX?](case-studies/06-technical-rules-in-fx.md) | None of four passed | No |
 | Risk | [7. Does a better volatility forecast help the portfolio?](case-studies/07-forecasting-volatility.md) | Not in this portfolio | Yes |
 | Portfolio | [8. Do weak signals add up?](case-studies/08-combining-weak-signals.md) | Not beyond the best one alone | Yes |
 
