@@ -5,16 +5,20 @@
 
 from __future__ import annotations
 
+import numpy as np
+import pandas as pd
 from run_example import load, table
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 
 from quant_lab import ml, strategy
 from quant_lab.engine import run_backtest
+from quant_lab.metrics import summary
 from quant_lab.signals import information_profile
 
 HORIZON = 21
 TOP = 3
+RANDOM_PORTFOLIOS = 200
 # Fixed before running, not tuned.
 MODELS = {
     "Logistic regression": lambda: LogisticRegression(),
@@ -52,8 +56,9 @@ def main() -> None:
         weights[name] = (ranks <= TOP).astype(float) / TOP
     weights["Equal weight"] = strategy.equal_weights(close, universe).loc[dates]
 
-    results = {
-        name: run_backtest(
+
+    def backtest(w):
+        return run_backtest(
             open_.loc[dates[0] :],
             close.loc[dates[0] :],
             w,
@@ -61,10 +66,25 @@ def main() -> None:
             dollar_volume=dollar_volume.loc[dates[0] :],
             membership=universe.loc[dates[0] :],
         )
-        for name, w in weights.items()
-    }
+
+    results = {name: backtest(w) for name, w in weights.items()}
     print(f"\nMonthly portfolios after costs, {dates[0]:%Y-%m-%d} to {close.index[-1]:%Y-%m-%d}")
     print(table(results).to_string())
+
+    # The same portfolio with the three assets drawn at random each month.
+    rng = np.random.default_rng(0)
+    rows = []
+    for _ in range(RANDOM_PORTFOLIOS):
+        score = pd.DataFrame(rng.random((len(dates), close.shape[1])), dates, close.columns)
+        drawn = (score.rank(axis=1, ascending=False, method="first") <= TOP).astype(float) / TOP
+        r = backtest(drawn)
+        rows.append({**summary(r.equity), "Orders/year": r.trades / (len(r.equity) / 252)})
+    random = pd.DataFrame(rows)
+    print(f"\nRandom picks, median of {RANDOM_PORTFOLIOS}")
+    print(random.median().round(3).to_string())
+    for name in weights:
+        share = (random["Sharpe"] >= summary(results[name].equity)["Sharpe"]).mean()
+        print(f"  share of random portfolios with a Sharpe as high as {name}: {share:.2f}")
 
 
 if __name__ == "__main__":

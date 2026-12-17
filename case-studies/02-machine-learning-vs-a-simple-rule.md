@@ -13,13 +13,15 @@ examples.
 ### Method
 
 The strategy of [case 3](03-from-a-paper-to-an-honest-number.md): a technical rule proposes S&P 500
-stocks and at most 10 are held, each for up to 5 days. The rule proposes many more than 10, so
-something has to choose. Three ways of choosing are compared, with everything else equal:
+stocks that are above their 200-day average and above their price a year ago. At most 10 are held,
+each for up to 5 days. The rule proposes many more than 10, so something has to choose. Three ways of choosing are compared, with everything else equal:
 
 - **At random**, repeated 30 times.
 - **The most volatile** of the proposals, to check that a model is not just buying what moves most.
 - **The model:** gradient boosting (many small decision trees) with 90 variables, trained on data
-  before the test period.
+  before the test period. About half of them measure how the stock's volatility has changed
+  compared with the market. The rest are price against its averages and ranges, technical
+  indicators, past returns, volume and market breadth.
 
 Test period 2018-10 to 2024-12, with the index members of each date and trading costs.
 
@@ -61,9 +63,12 @@ tenths between downloads.
 
 ### Results
 
+Each ranking is compared with 2,000 picks of three assets at random. The last column of the first
+table is the share of those picks that did as well or better: the lower, the less likely it is luck.
+
 Excess of the top three over the average of the ten, 2011-2024, in basis points (100 bps = 1 %):
 
-| Ranking | Excess per 21 days (bps) | Share of random picks as good |
+| Ranking | Excess per 21 days (bps) | Share of random picks as good or better |
 |---|---|---|
 | Logistic regression | 11.4 | 0.18 |
 | Gradient boosting | 8.0 | 0.26 |
@@ -71,12 +76,15 @@ Excess of the top three over the average of the ten, 2011-2024, in basis points 
 
 As monthly portfolios, after costs:
 
-| Portfolio | CAGR | Sharpe | Max drawdown | Worst day | Worst month | Orders/year |
-|---|---|---|---|---|---|---|
-| Logistic regression | 4.9 % | 0.42 | -29.5 % | -9.8 % | -11.1 % | 47 |
-| Gradient boosting | 5.1 % | 0.45 | -28.3 % | -9.8 % | -10.8 % | 49 |
-| Momentum rule | 7.6 % | **0.68** | -19.4 % | -4.2 % | -11.0 % | 39 |
-| Equal weight | 4.9 % | 0.58 | -19.9 % | -5.5 % | -8.6 % | 85 |
+| Portfolio | CAGR | Sharpe | Max drawdown | Worst day | Worst month | Orders/year | Random portfolios as good or better |
+|---|---|---|---|---|---|---|---|
+| Logistic regression | 4.9 % | 0.42 | -29.5 % | -9.8 % | -11.1 % | 47 | 0.58 |
+| Gradient boosting | 5.1 % | 0.45 | -28.3 % | -9.8 % | -10.8 % | 49 | 0.51 |
+| Momentum rule | 7.6 % | **0.68** | -19.4 % | -4.2 % | -11.0 % | 39 | 0.07 |
+| Equal weight | 4.9 % | 0.58 | -19.9 % | -5.5 % | -8.6 % | 85 | 0.19 |
+| At random (median of 200) | 4.4 % | 0.45 | -25.2 % | -6.6 % | -10.2 % | 60 |  |
+
+The last column is the share of random portfolios with a Sharpe as high or higher.
 
 ### Interpretation
 
