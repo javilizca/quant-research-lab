@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import numpy as np
 import pandas as pd
 from run_example import load, table
 
@@ -51,10 +52,18 @@ def main() -> None:
     results["Combined, equal capital"] = backtest(portfolio.combine(sleeves))
     results["Combined, equal risk"] = backtest(portfolio.combine(sleeves, shares))
     passive = backtest(strategy.equal_weights(close, universe).loc[monthly])
-    results["Equal weight, no signal"] = passive
+    results["Hold all ten (no rule)"] = passive
 
     print(f"\nPortfolios after costs, {first:%Y-%m-%d} to {close.index[-1]:%Y-%m-%d}")
     print(table(results).to_string())
+
+    # What the combination formula predicts from the three strategies on their own.
+    w = np.full(len(sleeves), 1 / len(sleeves))
+    mean = w @ returns.mean().to_numpy() * 252
+    vol = np.sqrt(w @ returns.cov().to_numpy() @ w * 252)
+    print(f"\nAverage volatility of the three      {returns.std().mean() * np.sqrt(252):.1%}")
+    print(f"Volatility predicted for the mix     {vol:.1%}")
+    print(f"Sharpe ratio predicted for the mix   {mean / vol:.2f}")
 
     market = passive.equity.pct_change().loc[returns.index]
     by_month = passive.equity.resample("ME").last().pct_change().dropna()
