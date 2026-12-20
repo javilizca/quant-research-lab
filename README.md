@@ -62,7 +62,7 @@ stop conditions are written down before starting.
 | Validation | [4. How small an effect can be detected?](case-studies/04-what-the-data-can-detect.md) | Nothing below about 2.5 points a year | No |
 | Validation | [5. Is the best of ten versions really good?](case-studies/05-picking-the-best-of-ten.md) | It looks better than it is | Yes |
 | Strategies | [6. Do technical rules pay in FX?](case-studies/06-technical-rules-in-fx.md) | None of four passed | No |
-| Risk | [7. Does a better volatility forecast help the portfolio?](case-studies/07-forecasting-volatility.md) | Not in this portfolio | Yes |
+| Risk | [7. Does a better volatility forecast help to size positions?](case-studies/07-forecasting-volatility.md) | Better forecast, no better portfolio | Yes |
 | Portfolio | [8. Do weak signals add up?](case-studies/08-combining-weak-signals.md) | Not beyond the best one alone | Yes |
 
 Cases that do not run here rest on data and code that stay in the private project.

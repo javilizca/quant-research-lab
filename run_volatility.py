@@ -33,10 +33,16 @@ def main() -> None:
         rank = pairs[0].rank().corr(pairs[1].rank())  # Spearman without scipy
         print(f"  {name:24s} mean {loss.mean():.3f}  median {loss.median():.3f}  rank corr {rank:.2f}")
 
+    slots = universe.loc[evaluated].sum(axis=1)
+    sized = {
+        name: (TARGET / forecast.loc[evaluated]).clip(upper=1.0).div(slots, axis=0)
+        for name, forecast in forecasts.items()
+    }
+    # Reference without any forecast: every asset always gets its full share.
+    sized["Equal weight"] = strategy.equal_weights(close, universe).loc[evaluated]
+
     results = {}
-    for name, forecast in forecasts.items():
-        slots = universe.loc[evaluated].sum(axis=1)
-        weights = (TARGET / forecast.loc[evaluated]).clip(upper=1.0).div(slots, axis=0)
+    for name, weights in sized.items():
         results[name] = run_backtest(
             open_.loc[first:],
             close.loc[first:],
@@ -45,7 +51,7 @@ def main() -> None:
             dollar_volume=dollar_volume.loc[first:],
             membership=universe.loc[first:],
         )
-    print(f"\nPortfolio sized with each forecast, {first:%Y-%m-%d} to {close.index[-1]:%Y-%m-%d}")
+    print(f"\nPortfolio sized with each forecast, and equal weight, {first:%Y-%m-%d} to {close.index[-1]:%Y-%m-%d}")
     print(table(results).to_string())
 
 
