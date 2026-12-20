@@ -4,7 +4,8 @@
   allowing for skew and fat tails.
 * Deflated Sharpe ratio: the benchmark is the Sharpe you would expect from the best
   of ``n`` strategies with no skill at all.
-* Block bootstrap: a confidence interval that keeps short-term dependence.
+* Block bootstrap: a confidence interval that keeps short-term dependence, for
+  one Sharpe ratio or for the difference between two.
 
 Reference: D. Bailey and M. Lopez de Prado, "The deflated Sharpe ratio" (2014).
 
@@ -77,3 +78,26 @@ def bootstrap_sharpe_interval(
     tail = (1 - level) / 2
     low, high = np.quantile(values, [tail, 1 - tail])
     return float(low), float(high)
+
+
+def probability_of_higher_sharpe(
+    returns: pd.Series,
+    other: pd.Series,
+    *,
+    block: int = 21,
+    samples: int = 2000,
+    seed: int = 0,
+) -> float:
+    """Share of reshuffled histories in which ``returns`` has the higher Sharpe ratio.
+
+    Both series are reshuffled on the same days, so their correlation is kept.
+    """
+    both = pd.concat([returns, other], axis=1).dropna().to_numpy()
+    rng = np.random.default_rng(seed)
+    blocks = int(np.ceil(len(both) / block))
+    wins = 0
+    for _ in range(samples):
+        starts = rng.integers(0, len(both), blocks)
+        index = (starts[:, None] + np.arange(block)).ravel()[: len(both)] % len(both)
+        wins += sharpe(both[index, 0]) > sharpe(both[index, 1])
+    return wins / samples

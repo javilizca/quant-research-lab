@@ -30,3 +30,11 @@ def test_bootstrap_interval_contains_the_estimate():
     returns = noise(3, drift=0.0004)
     low, high = sig.bootstrap_sharpe_interval(returns, samples=300)
     assert low < sig.sharpe(returns.to_numpy()) < high
+
+
+def test_higher_sharpe_ignores_how_much_is_invested():
+    returns = noise(2, drift=0.0005)
+    worse = returns - 0.0005
+    assert sig.probability_of_higher_sharpe(returns, worse) == 1.0
+    half = worse * 0.5  # half the position, same Sharpe as the whole
+    assert sig.probability_of_higher_sharpe(returns, half) == 1.0

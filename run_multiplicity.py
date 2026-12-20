@@ -39,24 +39,31 @@ def main() -> None:
     for n, value in sharpes.items():
         print(f"  lookback {n:3d} days: Sharpe {value:.2f}")
 
+    fixed = config["lookback_days"]
     best = max(sharpes, key=sharpes.get)
     dispersion = float(np.std(list(sharpes.values()), ddof=1))
-    low, high = significance.bootstrap_sharpe_interval(runs[best])
     equal = backtest(strategy.equal_weights(close, universe))
     passive = returns_of(equal)
     print(f"\nBest of {len(LOOKBACKS)}: {best} days, Sharpe {sharpes[best]:.2f}")
-    print(f"  90 % bootstrap interval          {low:.2f} to {high:.2f}")
     print(f"  probabilistic Sharpe (vs 0)      {significance.probabilistic_sharpe(runs[best]):.2f}")
     print(
         "  deflated Sharpe (vs best of luck) "
         f"{significance.deflated_sharpe(runs[best], len(LOOKBACKS), dispersion):.2f}"
     )
     print(
-        "  vs equal weight: probability the excess return is positive "
-        f"{significance.probabilistic_sharpe(runs[best] - passive):.2f}"
+        "  probability of a higher Sharpe than equal weight "
+        f"{significance.probability_of_higher_sharpe(runs[best], passive):.2f}"
     )
+    luck = significance.expected_best_sharpe(len(LOOKBACKS), dispersion)
+    print(f"  Sharpe above equal weight        {sharpes[best] - significance.sharpe(passive):.2f}")
+    print(f"  expected from luck alone         {luck:.2f}")
     print(f"\nPortfolio metrics after costs, {first:%Y-%m-%d} to {close.index[-1]:%Y-%m-%d}")
-    print(f"{table({f'Best ({best} days)': results[best], 'Equal weight': equal}).to_string()}")
+    portfolios = {
+        f"Fixed ({fixed} days)": results[fixed],
+        f"Best ({best} days)": results[best],
+        "Equal weight": equal,
+    }
+    print(table(portfolios).to_string())
 
 
 if __name__ == "__main__":
