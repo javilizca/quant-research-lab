@@ -6,12 +6,16 @@ that cannot be redistributed), so they appear here as constants.
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
+from quant_lab.power import minimum_detectable_effect  # noqa: E402
 
 FIGURES = Path(__file__).parent.parent / "figures"
 
@@ -29,14 +33,15 @@ def sharpe_bars() -> None:
 
 
 def detectable_effect() -> None:
-    names = [10, 20, 30, 45, 60, 100, 200]
-    effects = [4.80, 3.37, 2.68, 2.16, 1.86, 1.38, 0.81]  # measured, 21-day holding
-    fig, ax = plt.subplots(figsize=(8, 4))
-    ax.plot(names, effects, marker="o", color="#2f5d8c")
-    ax.axhspan(1, 2, color="#d08c3c", alpha=0.2, label="1-2 pp/year")
+    grid = range(10, 201)
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    for years, color in zip([8, 13, 20, 30], ["#1f3f5f", "#2f6f9f", "#5f9fc8", "#9cc8e0"]):
+        curve = [100 * minimum_detectable_effect(0.22, n, 450, years) for n in grid]
+        ax.plot(grid, curve, color=color, label=f"{years} years")
+    ax.set_ylim(0, 5)
     ax.set_xlabel("Stocks in the portfolio")
     ax.set_ylabel("Minimum detectable effect (pp/year)")
-    ax.set_title("What 8 years of S&P 500 data can see (t = 2)")
+    ax.set_title("Smallest detectable effect by stocks and years (t = 2)")
     ax.legend()
     fig.tight_layout()
     fig.savefig(FIGURES / "power.png", dpi=130)
