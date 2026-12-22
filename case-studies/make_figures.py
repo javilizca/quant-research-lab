@@ -20,18 +20,6 @@ from quant_lab.power import minimum_detectable_effect  # noqa: E402
 FIGURES = Path(__file__).parent.parent / "figures"
 
 
-def sharpe_bars() -> None:
-    labels = ["Today's index list,\nno costs", "Point-in-time\nmembers", "Point-in-time\n+ costs",
-              "S&P 500\nbuy and hold"]
-    values = [1.28, 0.61, 0.54, 0.71]
-    fig, ax = plt.subplots(figsize=(8, 4))
-    bars = ax.bar(labels, values, color=["#b0b0b0", "#7a9cc6", "#2f5d8c", "#d08c3c"])
-    ax.bar_label(bars, fmt="%.2f")
-    ax.set_title("Sharpe ratio, out of sample 2018-10 to 2024-12")
-    fig.tight_layout()
-    fig.savefig(FIGURES / "sharpe.png", dpi=130)
-
-
 def detectable_effect() -> None:
     grid = range(10, 201)
     fig, ax = plt.subplots(figsize=(8, 4.5))
@@ -49,5 +37,4 @@ def detectable_effect() -> None:
 
 if __name__ == "__main__":
     FIGURES.mkdir(exist_ok=True)
-    sharpe_bars()
     detectable_effect()

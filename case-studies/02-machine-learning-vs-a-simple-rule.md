@@ -12,13 +12,14 @@ examples.
 
 ### Method
 
-The strategy of [case 3](03-from-a-paper-to-an-honest-number.md): a technical rule proposes S&P 500
-stocks that are above their 200-day average and above their price a year ago. At most 10 are held,
-each for up to 5 days. The rule proposes many more than 10, so something has to choose. Three ways of choosing are compared, with everything else equal:
+A technical rule proposes S&P 500 stocks that are above their 200-day average and above their price
+a year ago. At most 10 are held, and each is closed at +5 %, at -2.5 % or after 5 days. The rule
+proposes many more than 10, so something has to choose. Three ways of choosing are compared, with
+everything else equal:
 
 - **At random**, repeated 30 times.
 - **The most volatile** of the proposals, to check that a model is not just buying what moves most.
-- **The model:** gradient boosting (many small decision trees) with 90 variables, trained on data
+- **The model:** gradient boosting (many small decision trees) with 90 variables, trained on 2005-2018,
   before the test period. About half of them measure how the stock's volatility has changed
   compared with the market. The rest are price against its averages and ranges, technical
   indicators, past returns, volume and market breadth.
