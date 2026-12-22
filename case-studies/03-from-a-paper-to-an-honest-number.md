@@ -49,9 +49,10 @@ median of 5 training runs.
 | 500 stocks of the S&P 500, members on each date | 0.31 | 3.8 % | -29.4 % | 0.29 to 0.70 |
 | Dow Jones | 0.42 | 6.6 % | -37.1 % | |
 
-- **Universe.** The paper uses the 1,465 stocks of the S&P 500, 400 and 600, taking the lists of
-  today. Only for the S&P 500 is the history of members available, so that is the only case where
-  the bias of choosing today's list can be measured: it cuts the Sharpe from 0.48 to 0.31.
+- **Universe.** The paper uses 1,465 stocks of the S&P 500, 400 and 600, without saying as of which
+  date or whether past members are included. The replication takes today's lists. Only for the
+  S&P 500 is the history of members available, so that is the only case where the bias of choosing
+  today's list can be measured: it cuts the Sharpe from 0.48 to 0.31.
 - **The dollar price.** The paper feeds one indicator, the SuperTrend, as a price in dollars. Prices
   adjusted for later splits tend to reveal which stocks went up a lot, because those are the ones that
   split. Using it that way raises the Sharpe from 0.55 to 0.70, but the runs overlap so much that five of
@@ -70,16 +71,17 @@ greater than the 8.4 % it reports for the whole period. That cannot be true at t
 ## Interpretation
 
 The strategy is not worth much beyond what holding the index gives, and the gap to the paper cannot
-be explained by one cause. Choosing today's list of companies and the dollar price overstate the
-result, but neither accounts for a distance of this size. A Sharpe of 4.6 over six years that
+be explained by one cause. Choosing from today's list of companies and using the dollar price
+overstate the result, but neither accounts for a distance of this size. A Sharpe of 4.6 over six years that
 include 2020 would be exceptional; the best version here reaches 0.70, and its best single run 1.22.
 
 ## Limits
 
 - The data is not included, so this case cannot be run from this repository.
 - The paper does not give some details. Chosen here: 5 million training steps per agent, keeping
-  the last model, and 8 parallel environments. The paper stops training early, at an unspecified
-  point.
+  the last model, and 8 parallel environments. The paper reports stopping early, after 5,967 epochs
+  for the buy agent and 4,622 for the sell agent, but not the rule used to stop or how many steps an
+  epoch has, so its training may have been longer than this one.
 - The paper does not normalise the number of rising and falling stocks. With 1,465 stocks it takes
   values in the hundreds, and in a first attempt the sell agent did not learn to sell (median Sharpe
   0.55, the same as the table). All 1,465-stock versions in the table turn them into percentages.
